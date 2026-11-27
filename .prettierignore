@@ -1,0 +1,12 @@
+node_modules
+dist
+.angular
+data
+assets
+package-lock.json
+README.md
+server/seed.json
+# whitespace-sensitive: its spans render inside white-space: pre-wrap lines
+src/app/components/rich-heading-content.html
+# text interpolation next to @if/@for blocks: line breaks would add visible spaces
+src/app/components/project-heading.html

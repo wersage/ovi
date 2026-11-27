@@ -1,0 +1,406 @@
+{
+  "projects": [
+    {
+      "id": "cb735d47-08eb-4146-b02b-4252f23240fe",
+      "revision": 1,
+      "draft": {
+        "title": "Приложение для корпоративной отчётности",
+        "slug": "corporate-reporting",
+        "category": "Продукты, Аналитика, UX/UI и дизайн-системы",
+        "description": "Наглядные дашборды для оперативного контроля показателей энергетической компании.",
+        "cover": "assets/pages/corporate-reporting/images/hero-devices.png",
+        "blocks": [
+          {
+            "id": "826efa49-4e98-47e7-91da-1ead914bbc6d",
+            "type": "hero-banner",
+            "fields": {
+              "heading-id": "page-title",
+              "title": "Приложение для",
+              "title-second-line": "корпоративной отчётности",
+              "image-src": "assets/pages/corporate-reporting/images/hero-devices.png",
+              "image-alt": "Мобильные экраны приложения корпоративной отчётности",
+              "image-width": "628",
+              "image-height": "382"
+            }
+          },
+          {
+            "id": "90c64a12-86f4-4b02-883a-c598631278bc",
+            "type": "project-brief",
+            "fields": {
+              "goal-title": "Цель проекта:",
+              "goal": "Обеспечить руководителям энергетической компании возможность мгновенно получать актуальную информацию и выявлять проблемные зоны без необходимости работы с громоздкими таблицами.",
+              "task-title": "Задача:",
+              "task": "Создать приложение с наглядными дашбордами."
+            }
+          },
+          {
+            "id": "ee615348-06b9-4d6f-9f2f-9bffb430001e",
+            "type": "project-lead",
+            "fields": {
+              "first": "Спроектировали мобильную, планшетную и десктоп-версии приложения с дашбордами для оперативного контроля показателей.",
+              "second": "Решили задачу визуализации сложных данных без таблиц."
+            }
+          },
+          {
+            "id": "23c1b4fd-16b9-4824-950b-9d27e786e1db",
+            "type": "edge-visual",
+            "fields": {
+              "image-src": "assets/pages/corporate-reporting/sections/showcase-overview.png",
+              "image-alt": "Интерфейсы приложения и виджеты отчётности"
+            }
+          },
+          {
+            "id": "7caeffd3-8c46-46e3-80cf-3de299bb5e98",
+            "type": "feature-visual",
+            "fields": {
+              "title": "Обзорные экраны",
+              "description": "Обзорные экраны позволяют сразу получить первостепенную информацию и выбрать раздел для детального просмотра.",
+              "image-src": "assets/pages/corporate-reporting/sections/overview-screens.png",
+              "image-alt": "Обзорные экраны мобильного приложения",
+              "white": "true"
+            }
+          },
+          {
+            "id": "17857c64-3809-4dd0-8583-00bc894b0485",
+            "type": "feature-visual",
+            "fields": {
+              "title": "Просмотр аналитических данных",
+              "description": "Гибкие фильтры, инструменты сортировки и быстрый доступ к деталям, позволяют настраивать отображение данных под свои задачи.",
+              "image-src": "assets/pages/corporate-reporting/sections/analytics.png",
+              "image-alt": "Экран просмотра аналитических данных"
+            }
+          },
+          {
+            "id": "e2db0cc4-f709-4869-93df-d58ab7aac0fc",
+            "type": "feature-visual",
+            "fields": {
+              "title": "Оперативная информация",
+              "description": "Экраны с оперативной информацией позволяют руководителю получить актуальную и целостную картину происходящего",
+              "image-src": "assets/pages/corporate-reporting/sections/operations.png",
+              "image-alt": "Оперативная информация в приложении",
+              "white": "true"
+            }
+          },
+          {
+            "id": "020d01b3-a9c0-46b8-9738-6f26bbcaee62",
+            "type": "feature-visual",
+            "fields": {
+              "title": "Мобильная, планшетная",
+              "title-second-line": "и WIN-версии",
+              "description": "Для удобства пользователей создано три версии, включая WIN-клиент. Все они адаптируются под различные разрешения экранов.",
+              "image-src": "assets/pages/corporate-reporting/sections/devices.png",
+              "image-alt": "Мобильная, планшетная и WIN-версии приложения"
+            }
+          },
+          {
+            "id": "e0eb23f2-15dd-41b7-a4d3-93ccb6c8efd5",
+            "type": "heading",
+            "fields": {
+              "title": "Как мы работали"
+            }
+          },
+          {
+            "id": "6f7e284c-6d64-4016-b907-9af988b7773f",
+            "type": "project-roadmap-showcase",
+            "fields": {
+              "heading-id": "roadmap-title",
+              "title": "Roadmap проекта",
+              "image-src": "assets/pages/corporate-reporting/sections/roadmap.png",
+              "image-alt": "Этапы проекта с января по сентябрь 2023 года",
+              "note": "Над проектом работали по принципу Mobile First (сначала версия для мобильных устройств, потом десктопная версия)."
+            }
+          },
+          {
+            "id": "a7b86e27-57c5-4f38-ba5c-2f331bd5364b",
+            "type": "project-structure-showcase",
+            "fields": {
+              "title": "Продумали структуру",
+              "title-second-line": "и пользовательские пути",
+              "description": "Из ТЗ мы уже знали, из каких структурных блоков будет состоять приложение и какими данными они будут наполнены.",
+              "image-src": "assets/pages/corporate-reporting/sections/structure.png",
+              "image-alt": "Структурная схема приложения и схема пользовательских переходов",
+              "first-note": "Аналитики подготовили базовую структурную схему на основе анализа ТЗ",
+              "second-note": "UX-дизайнеры продумали все переходы и приложили низкоуровневые прототипы, которые потом заменились на дизайн-макеты."
+            }
+          },
+          {
+            "id": "e2e926b0-bf4c-47fd-a11a-75efb1072092",
+            "type": "feature-visual",
+            "fields": {
+              "title": "Создали набор виджетов",
+              "description": "До начала прототипирования подготовили базовый набор виджетов, который постепенно расширялся.",
+              "image-src": "assets/pages/corporate-reporting/sections/widgets.png",
+              "image-alt": "Набор информационных виджетов"
+            }
+          },
+          {
+            "id": "bd2ad408-eaa4-4f88-ba0c-0915c9208baa",
+            "type": "project-methodology-showcase",
+            "fields": {
+              "title": "Описали принципы перевода табличных данных в виджеты",
+              "description": "Наглядность и полнота данных — два важных аспекта, без которых руководители не могут принимать быстрые и правильные решения. Разработали методологию, которая позволила создать виджеты из огромных таблиц.",
+              "image-src": "assets/pages/corporate-reporting/sections/methodology.png",
+              "image-alt": "Методология преобразования таблиц в виджеты",
+              "note": "Методология позволила не только ускорить процесс, но и стандартизировать способы визуализации данных, сделать их привычными для пользователя."
+            }
+          },
+          {
+            "id": "94639ec8-0686-48d4-a7c6-d53c6bd60b3e",
+            "type": "feature-visual",
+            "fields": {
+              "title": "Создали комплекты иконок",
+              "description": "Продумали состояние каждого компонента и достаточные области касания для удобства использования в «полевых» условиях.",
+              "image-src": "assets/pages/corporate-reporting/sections/icons.png",
+              "image-alt": "Комплекты иконок приложения"
+            }
+          },
+          {
+            "id": "f3e3407d-6be8-4907-9455-4b4c0bcad22b",
+            "type": "feature-visual",
+            "fields": {
+              "title": "Разработали UI-kit",
+              "description": "Систематизировали компоненты и их состояния для быстрой и последовательной разработки интерфейса.",
+              "image-src": "assets/pages/corporate-reporting/sections/ui-kit.png",
+              "image-alt": "Компоненты UI-kit"
+            }
+          },
+          {
+            "id": "bff28193-5b58-41de-83f5-dd160672a53d",
+            "type": "feature-visual",
+            "fields": {
+              "title": "Создали макеты для мобильной",
+              "title-second-line": "и планшетной версии",
+              "description": "Поэтапно утвердили все макеты у заказчика и подготовили для передачи в разработку.",
+              "image-src": "assets/pages/corporate-reporting/sections/mobile-layouts.png",
+              "image-alt": "Макеты мобильной и планшетной версий"
+            }
+          },
+          {
+            "id": "e9c2b0a4-5d9c-4c2d-8d06-12f8ab5ab319",
+            "type": "feature-visual",
+            "fields": {
+              "title": "Подготовили макеты",
+              "title-second-line": "и рекомендации для WIN-клиента",
+              "description": "Разработка для WIN производилась на системе заказчика. Наша задача состояла в соотнесении данных и структуры мобильного и десктопного приложений, а также в составлении рекомендаций по стилизации.",
+              "image-src": "assets/pages/corporate-reporting/sections/win-layouts.png",
+              "image-alt": "Макеты и рекомендации для WIN-клиента",
+              "white": "true"
+            }
+          },
+          {
+            "id": "16bdc207-3c2f-4dad-bc1b-8802eca7780f",
+            "type": "results-section",
+            "fields": {
+              "title": "Результат",
+              "item-1": "Сложные данные преобразованы в простые и наглядные дашборды.",
+              "item-1-icon": "assets/shared/icons/diamond-01.svg",
+              "item-2": "Три формата приложения — мобильное, планшетное и WIN — обеспечивают доступ к информации где и когда угодно.",
+              "item-2-icon": "assets/shared/icons/diamond-01.svg",
+              "item-3": "Руководители компании получили инструмент для быстрого выявления проблем и принятия верных решений.",
+              "item-3-icon": "assets/shared/icons/diamond-01.svg"
+            }
+          }
+        ]
+      },
+      "published": {
+        "title": "Приложение для корпоративной отчётности",
+        "slug": "corporate-reporting",
+        "category": "Продукты, Аналитика, UX/UI и дизайн-системы",
+        "description": "Наглядные дашборды для оперативного контроля показателей энергетической компании.",
+        "cover": "assets/pages/corporate-reporting/images/hero-devices.png",
+        "blocks": [
+          {
+            "id": "826efa49-4e98-47e7-91da-1ead914bbc6d",
+            "type": "hero-banner",
+            "fields": {
+              "heading-id": "page-title",
+              "title": "Приложение для",
+              "title-second-line": "корпоративной отчётности",
+              "image-src": "assets/pages/corporate-reporting/images/hero-devices.png",
+              "image-alt": "Мобильные экраны приложения корпоративной отчётности",
+              "image-width": "628",
+              "image-height": "382"
+            }
+          },
+          {
+            "id": "90c64a12-86f4-4b02-883a-c598631278bc",
+            "type": "project-brief",
+            "fields": {
+              "goal-title": "Цель проекта:",
+              "goal": "Обеспечить руководителям энергетической компании возможность мгновенно получать актуальную информацию и выявлять проблемные зоны без необходимости работы с громоздкими таблицами.",
+              "task-title": "Задача:",
+              "task": "Создать приложение с наглядными дашбордами."
+            }
+          },
+          {
+            "id": "ee615348-06b9-4d6f-9f2f-9bffb430001e",
+            "type": "project-lead",
+            "fields": {
+              "first": "Спроектировали мобильную, планшетную и десктоп-версии приложения с дашбордами для оперативного контроля показателей.",
+              "second": "Решили задачу визуализации сложных данных без таблиц."
+            }
+          },
+          {
+            "id": "23c1b4fd-16b9-4824-950b-9d27e786e1db",
+            "type": "edge-visual",
+            "fields": {
+              "image-src": "assets/pages/corporate-reporting/sections/showcase-overview.png",
+              "image-alt": "Интерфейсы приложения и виджеты отчётности"
+            }
+          },
+          {
+            "id": "7caeffd3-8c46-46e3-80cf-3de299bb5e98",
+            "type": "feature-visual",
+            "fields": {
+              "title": "Обзорные экраны",
+              "description": "Обзорные экраны позволяют сразу получить первостепенную информацию и выбрать раздел для детального просмотра.",
+              "image-src": "assets/pages/corporate-reporting/sections/overview-screens.png",
+              "image-alt": "Обзорные экраны мобильного приложения",
+              "white": "true"
+            }
+          },
+          {
+            "id": "17857c64-3809-4dd0-8583-00bc894b0485",
+            "type": "feature-visual",
+            "fields": {
+              "title": "Просмотр аналитических данных",
+              "description": "Гибкие фильтры, инструменты сортировки и быстрый доступ к деталям, позволяют настраивать отображение данных под свои задачи.",
+              "image-src": "assets/pages/corporate-reporting/sections/analytics.png",
+              "image-alt": "Экран просмотра аналитических данных"
+            }
+          },
+          {
+            "id": "e2db0cc4-f709-4869-93df-d58ab7aac0fc",
+            "type": "feature-visual",
+            "fields": {
+              "title": "Оперативная информация",
+              "description": "Экраны с оперативной информацией позволяют руководителю получить актуальную и целостную картину происходящего",
+              "image-src": "assets/pages/corporate-reporting/sections/operations.png",
+              "image-alt": "Оперативная информация в приложении",
+              "white": "true"
+            }
+          },
+          {
+            "id": "020d01b3-a9c0-46b8-9738-6f26bbcaee62",
+            "type": "feature-visual",
+            "fields": {
+              "title": "Мобильная, планшетная",
+              "title-second-line": "и WIN-версии",
+              "description": "Для удобства пользователей создано три версии, включая WIN-клиент. Все они адаптируются под различные разрешения экранов.",
+              "image-src": "assets/pages/corporate-reporting/sections/devices.png",
+              "image-alt": "Мобильная, планшетная и WIN-версии приложения"
+            }
+          },
+          {
+            "id": "e0eb23f2-15dd-41b7-a4d3-93ccb6c8efd5",
+            "type": "heading",
+            "fields": {
+              "title": "Как мы работали"
+            }
+          },
+          {
+            "id": "6f7e284c-6d64-4016-b907-9af988b7773f",
+            "type": "project-roadmap-showcase",
+            "fields": {
+              "heading-id": "roadmap-title",
+              "title": "Roadmap проекта",
+              "image-src": "assets/pages/corporate-reporting/sections/roadmap.png",
+              "image-alt": "Этапы проекта с января по сентябрь 2023 года",
+              "note": "Над проектом работали по принципу Mobile First (сначала версия для мобильных устройств, потом десктопная версия)."
+            }
+          },
+          {
+            "id": "a7b86e27-57c5-4f38-ba5c-2f331bd5364b",
+            "type": "project-structure-showcase",
+            "fields": {
+              "title": "Продумали структуру",
+              "title-second-line": "и пользовательские пути",
+              "description": "Из ТЗ мы уже знали, из каких структурных блоков будет состоять приложение и какими данными они будут наполнены.",
+              "image-src": "assets/pages/corporate-reporting/sections/structure.png",
+              "image-alt": "Структурная схема приложения и схема пользовательских переходов",
+              "first-note": "Аналитики подготовили базовую структурную схему на основе анализа ТЗ",
+              "second-note": "UX-дизайнеры продумали все переходы и приложили низкоуровневые прототипы, которые потом заменились на дизайн-макеты."
+            }
+          },
+          {
+            "id": "e2e926b0-bf4c-47fd-a11a-75efb1072092",
+            "type": "feature-visual",
+            "fields": {
+              "title": "Создали набор виджетов",
+              "description": "До начала прототипирования подготовили базовый набор виджетов, который постепенно расширялся.",
+              "image-src": "assets/pages/corporate-reporting/sections/widgets.png",
+              "image-alt": "Набор информационных виджетов"
+            }
+          },
+          {
+            "id": "bd2ad408-eaa4-4f88-ba0c-0915c9208baa",
+            "type": "project-methodology-showcase",
+            "fields": {
+              "title": "Описали принципы перевода табличных данных в виджеты",
+              "description": "Наглядность и полнота данных — два важных аспекта, без которых руководители не могут принимать быстрые и правильные решения. Разработали методологию, которая позволила создать виджеты из огромных таблиц.",
+              "image-src": "assets/pages/corporate-reporting/sections/methodology.png",
+              "image-alt": "Методология преобразования таблиц в виджеты",
+              "note": "Методология позволила не только ускорить процесс, но и стандартизировать способы визуализации данных, сделать их привычными для пользователя."
+            }
+          },
+          {
+            "id": "94639ec8-0686-48d4-a7c6-d53c6bd60b3e",
+            "type": "feature-visual",
+            "fields": {
+              "title": "Создали комплекты иконок",
+              "description": "Продумали состояние каждого компонента и достаточные области касания для удобства использования в «полевых» условиях.",
+              "image-src": "assets/pages/corporate-reporting/sections/icons.png",
+              "image-alt": "Комплекты иконок приложения"
+            }
+          },
+          {
+            "id": "f3e3407d-6be8-4907-9455-4b4c0bcad22b",
+            "type": "feature-visual",
+            "fields": {
+              "title": "Разработали UI-kit",
+              "description": "Систематизировали компоненты и их состояния для быстрой и последовательной разработки интерфейса.",
+              "image-src": "assets/pages/corporate-reporting/sections/ui-kit.png",
+              "image-alt": "Компоненты UI-kit"
+            }
+          },
+          {
+            "id": "bff28193-5b58-41de-83f5-dd160672a53d",
+            "type": "feature-visual",
+            "fields": {
+              "title": "Создали макеты для мобильной",
+              "title-second-line": "и планшетной версии",
+              "description": "Поэтапно утвердили все макеты у заказчика и подготовили для передачи в разработку.",
+              "image-src": "assets/pages/corporate-reporting/sections/mobile-layouts.png",
+              "image-alt": "Макеты мобильной и планшетной версий"
+            }
+          },
+          {
+            "id": "e9c2b0a4-5d9c-4c2d-8d06-12f8ab5ab319",
+            "type": "feature-visual",
+            "fields": {
+              "title": "Подготовили макеты",
+              "title-second-line": "и рекомендации для WIN-клиента",
+              "description": "Разработка для WIN производилась на системе заказчика. Наша задача состояла в соотнесении данных и структуры мобильного и десктопного приложений, а также в составлении рекомендаций по стилизации.",
+              "image-src": "assets/pages/corporate-reporting/sections/win-layouts.png",
+              "image-alt": "Макеты и рекомендации для WIN-клиента",
+              "white": "true"
+            }
+          },
+          {
+            "id": "16bdc207-3c2f-4dad-bc1b-8802eca7780f",
+            "type": "results-section",
+            "fields": {
+              "title": "Результат",
+              "item-1": "Сложные данные преобразованы в простые и наглядные дашборды.",
+              "item-1-icon": "assets/shared/icons/diamond-01.svg",
+              "item-2": "Три формата приложения — мобильное, планшетное и WIN — обеспечивают доступ к информации где и когда угодно.",
+              "item-2-icon": "assets/shared/icons/diamond-01.svg",
+              "item-3": "Руководители компании получили инструмент для быстрого выявления проблем и принятия верных решений.",
+              "item-3-icon": "assets/shared/icons/diamond-01.svg"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

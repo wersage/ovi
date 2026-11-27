@@ -1,0 +1,414 @@
+/* Breakpoint-сетка синхронизирована с conceptcom.ru */
+
+/* Базовый диапазон сайта */
+@media (min-width: 0) {
+  .site-header,
+  .hero,
+  .container,
+  .visual,
+  .site-footer {
+    min-width: 0;
+  }
+}
+
+/* Очень узкие мобильные устройства */
+@media (max-width: 374.98px) {
+  .visual {
+    width: calc(100% - 32px);
+  }
+  .hero :is(h1, h2, h3) {
+    left: 20px;
+    width: calc(100% - 40px);
+  }
+  .container {
+    width: calc(100% - 32px);
+  }
+}
+
+/* Телефон 375–767: от 577 px страница ведёт себя так же, как на 375 */
+@media (max-width: 767.98px) {
+  .visual img {
+    min-width: 620px;
+  }
+  .feature__copy :is(h1, h2, h3) br {
+    display: none;
+  }
+}
+
+/* Основная мобильная версия */
+@media (max-width: 767.98px) {
+  .container {
+    width: calc(100% - 40px);
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 0;
+    width: 100%;
+    --hero-h: var(--hero-height-phone);
+    --hero-pos: var(--hero-focus-phone, 50% 50%);
+    height: var(--hero-h, 600px);
+    padding-inline: 20px;
+    box-sizing: border-box;
+    border-radius: var(--hero-radius-phone, 0);
+  }
+  .hero :is(h1, h2, h3) {
+    position: relative;
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    left: auto;
+    top: auto;
+    width: auto;
+    margin: 48px 24px 0;
+  }
+  .lead,
+  .lead {
+    font-size: 18px;
+    line-height: 24px;
+    padding-top: 0;
+  }
+  .visual {
+    width: calc(100% - 40px);
+  }
+  .visual--edge {
+    margin-top: 48px;
+  }
+  .visual img {
+    width: 100%;
+    min-width: 720px;
+    max-width: none;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .feature {
+    padding-top: 72px;
+  }
+  .feature__copy {
+    width: calc(100% - 40px);
+    margin-bottom: 32px;
+  }
+  .image-note {
+    width: calc(100% - 40px);
+  }
+  .image-note .project-note-card {
+    padding: 18px 24px;
+  }
+  .text-image__row {
+    width: calc(100% - 40px);
+  }
+  .text-image__note .project-note-card {
+    padding: 18px 24px;
+  }
+  .roadmap {
+    padding: 48px 0 40px;
+  }
+  .roadmap__title {
+    width: calc(100% - 40px);
+    margin-bottom: 32px;
+  }
+  .roadmap__visual {
+    width: calc(100% - 40px);
+  }
+  .roadmap__note {
+    width: calc(100% - 40px);
+    margin: 24px auto 0;
+    padding: 18px 24px;
+  }
+  .structure-showcase {
+    width: calc(100% - 40px);
+  }
+  .structure-showcase__notes .project-note-card {
+    width: 100%;
+    margin: 0;
+    padding: 18px 24px;
+  }
+  .methodology-showcase {
+    width: calc(100% - 40px);
+  }
+  .methodology-note {
+    width: calc(100% - 40px);
+    margin: 24px auto 0;
+    padding: 18px 24px;
+  }
+  .results li {
+    padding-left: 44px;
+  }
+  .site-footer {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px 20px;
+  }
+}
+
+/* Below 768 px the height of the cover is worked out: it keeps the proportions it has on 375 (width : the phone height,
+   600 by default), so its picture is cropped the same way as on a small phone, only bigger. */
+@media (max-width: 767.98px) {
+  .hero {
+    height: auto;
+    aspect-ratio: 1 / var(--hero-ratio-phone, 1.6);
+  }
+}
+
+/* Планшеты: 768–991 px */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .hero {
+    width: 100%;
+    /* The cover is 420px high, its picture fills it (the rules of .hero__devices of the computer width). */
+    height: 420px;
+    padding-inline: 40px;
+    box-sizing: border-box;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    border-radius: var(--hero-radius-tablet, 0);
+  }
+  .hero .hero-copy {
+    grid-column: 1 / span 4;
+    grid-row: 1;
+    z-index: 2;
+  }
+  .visual {
+    width: calc(100% - 80px);
+  }
+  .structure-showcase {
+    width: calc(100% - 80px);
+  }
+  .methodology-showcase {
+    width: calc(100% - 80px);
+  }
+  .feature__copy {
+    width: calc(100% - 80px);
+  }
+  .image-note {
+    width: calc(100% - 80px);
+  }
+  .text-image__row {
+    width: calc(100% - 80px);
+  }
+  .hero :is(h1, h2, h3) {
+    left: auto;
+    width: auto;
+  }
+  .brief {
+    grid-template-columns: minmax(0, 1fr) var(--internal-column-size, 0px) minmax(0, 1fr);
+  }
+  .results {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.75fr);
+  }
+}
+
+/* Ниже 992 px (BREAKPOINT.desktop) колонки страницы стоят друг под другом. */
+@media (max-width: 991.98px) {
+  .brief {
+    display: block;
+  }
+  .feature__copy {
+    display: block;
+  }
+  .image-note {
+    display: block;
+  }
+  .feature__copy :is(p, ul) {
+    margin-top: 24px;
+  }
+  .text-image__row {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .text-image__text,
+  .text-image__media {
+    width: 100%;
+  }
+  .structure-showcase__notes {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .results {
+    display: block;
+  }
+}
+
+/* Совместимые max-width правила оригинального сайта */
+@media (max-width: 991.98px) {
+  .structure-showcase__notes .project-note-card {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+/* 992–1199 px: the page is laid out like on a bigger computer (the text from the second column), the side margins are
+   40px instead of 80px, and the cover is as wide as the screen. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  /* the cover is as wide as the screen, like on a tablet (its corners are the tablet ones); its text stands on the
+     columns of the page */
+  .hero {
+    width: 100%;
+    padding-inline: 40px;
+    box-sizing: border-box;
+    border-radius: var(--hero-radius-tablet, 0);
+  }
+  .visual,
+  .structure-showcase,
+  .methodology-showcase,
+  .brief,
+  .feature__copy,
+  .image-note,
+  .text-image__row,
+  .results {
+    width: calc(100% - 80px);
+  }
+}
+
+/* Desktop: 1200–1399 px */
+@media (min-width: 1280px) and (max-width: 1399.98px) {
+  .hero {
+    width: calc(100% - 160px);
+  }
+  .visual {
+    width: calc(100% - 160px);
+  }
+}
+
+/* Большой desktop */
+@media (min-width: 1400px) {
+  .hero {
+    width: calc(100% - 160px);
+    max-width: 1280px;
+  }
+  .visual {
+    width: calc(100% - 160px);
+    max-width: 1280px;
+  }
+  .container {
+    max-width: 1062px;
+  }
+}
+
+/* Невысокие экраны */
+@media (max-height: 850px) {
+  .feature {
+    padding-top: 104px;
+  }
+}
+
+@media (max-height: 600px) {
+  .hero {
+    height: var(--hero-h, 380px);
+  }
+  .hero :is(h1, h2, h3) {
+    top: auto;
+    margin-top: 92px;
+  }
+  .feature {
+    padding-top: 80px;
+  }
+}
+
+@media (max-height: 500px) {
+  .hero {
+    height: var(--hero-h, 340px);
+  }
+  .hero :is(h1, h2, h3) {
+    top: auto;
+    margin-top: 72px;
+    font-size: 36px;
+    line-height: 44px;
+  }
+  .feature {
+    padding-top: 64px;
+  }
+}
+
+/* Below the tablet width the pictures and texts of a block fill the page frame (the 600px a picture has by default
+   would leave a gap on the right between 577 and 767px) unless a width was set by hand. */
+@media (max-width: 767.98px) {
+  .inline-row-cell .standalone-image:not(.cms-sized),
+  .inline-row-cell .standalone-text:not(.cms-sized),
+  .inline-row-cell .standalone-image-empty:not(.cms-sized) {
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
+
+/* The header of conceptcom.ru (its breakpoints: 576, 992; the form button gets smaller under 375px) */
+@media (min-width: 768px) {
+  .site-header {
+    padding-inline: 40px;
+  }
+}
+@media (min-width: 992px) {
+  .site-header__logo {
+    flex-basis: 16.6667%;
+    max-width: 16.6667%;
+    margin-left: 8.33333%;
+  }
+  .site-header__nav {
+    flex-basis: 33.3333%;
+    max-width: 33.3333%;
+    margin-left: 33.3333%;
+  }
+}
+@media (max-width: 767.98px) {
+  .site-header__logo img {
+    width: 100%;
+    max-width: 120px;
+    height: auto;
+  }
+  .site-header__nav > a:not(.pill) {
+    display: none;
+  }
+  .site-header__nav > a {
+    margin-left: auto;
+  }
+}
+@media (max-width: 374.98px) {
+  .site-header__nav .pill {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+}
+
+/* 992-1199 px: everything stands on the twelve columns of the page (40px margins, 24px gutters). --col is one column;
+   percentages are of the width between the margins. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .site-header,
+  .site-footer {
+    --col: calc((100% - 264px) / 12);
+  }
+  /* the logo on columns 2-3, the buttons end at column 11 */
+  .site-header__logo {
+    flex-basis: calc(var(--col) * 2 + 24px);
+    max-width: calc(var(--col) * 2 + 24px);
+    margin-left: calc(var(--col) + 24px);
+  }
+  .site-header__nav {
+    flex-basis: calc(var(--col) * 4 + 72px);
+    max-width: calc(var(--col) * 4 + 72px);
+    margin-left: calc(var(--col) * 4 + 120px);
+  }
+  /* the footer: the first text from column 1, the second from column 6, the link ends at column 12 */
+  .site-footer {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    padding-inline: 40px;
+  }
+  .site-footer > :nth-child(1) {
+    grid-column: 1 / span 5;
+  }
+  .site-footer > :nth-child(2) {
+    grid-column: 6 / span 4;
+  }
+  .site-footer > :nth-child(3) {
+    grid-column: 10 / span 3;
+    justify-self: end;
+  }
+  /* a text and a note of a block, when no width was set by hand: 7 and 6 columns */
+  .inline-row--stack > .inline-row-cell .standalone-text:not(.cms-sized) {
+    width: calc((100% - 264px) / 12 * 7 + 144px);
+  }
+  .inline-row--stack > .inline-row-cell .project-note-card:not(.cms-sized) {
+    width: calc((100% - 264px) / 12 * 6 + 120px);
+  }
+}

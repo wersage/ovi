@@ -1,0 +1,66 @@
+<div class="login-page">
+  <header class="login-header">
+    <a class="login-brand" routerLink="/" aria-label="Ovi Lab — на главную">
+      <img src="assets/cms/logo.svg" alt="" width="30" height="30" />
+      <span>ovi<strong>lab</strong></span>
+    </a>
+    <cms-theme-toggle />
+  </header>
+  <main class="login-main">
+    <section class="login-card" aria-labelledby="login-title" [attr.aria-busy]="loading() || busy()">
+      <span class="login-eyebrow">Рабочее пространство</span>
+      <h1 id="login-title">{{ setupRequired() ? 'Создайте доступ' : 'Вход в редактор' }}</h1>
+      <p class="login-description">{{ setupRequired()
+        ? 'Задайте логин и пароль, чтобы управлять проектами. Их нужно создать только один раз.'
+        : 'Войдите, чтобы продолжить работу с вашими проектами.' }}</p>
+
+      @if (loading()) {
+        <p class="login-loading" role="status">Проверяем доступ…</p>
+      } @else if (ready()) {
+        <form (submit)="submit($event)">
+          <fieldset [disabled]="busy()">
+            <div class="login-field">
+              <label for="username">Логин</label>
+              <input id="username" name="username" type="text" autocomplete="username"
+                placeholder="Ваш логин" [value]="setupRequired() ? 'admin' : ''"
+                maxlength="64" required autocapitalize="none" spellcheck="false" />
+            </div>
+            <div class="login-field">
+              <label for="password">Пароль</label>
+              <div class="password-field">
+                <input id="password" name="password" [type]="passwordVisible() ? 'text' : 'password'"
+                  [autocomplete]="setupRequired() ? 'new-password' : 'current-password'"
+                  [attr.minlength]="setupRequired() ? 12 : null" maxlength="256" required
+                  placeholder="Введите пароль" [attr.aria-describedby]="setupRequired() ? 'password-hint' : null" />
+                <button class="password-toggle" type="button" (click)="passwordVisible.set(!passwordVisible())"
+                  [attr.aria-label]="passwordVisible() ? 'Скрыть пароль' : 'Показать пароль'"
+                  [attr.aria-pressed]="passwordVisible()">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                    <circle cx="12" cy="12" r="3" />
+                    @if (passwordVisible()) { <path d="m3 3 18 18" /> }
+                  </svg>
+                </button>
+              </div>
+              @if (setupRequired()) { <span class="field-hint" id="password-hint">Не меньше 12 символов</span> }
+            </div>
+            @if (setupRequired()) {
+              <div class="login-field">
+                <label for="confirmation">Повторите пароль</label>
+                <input id="confirmation" name="confirmation" [type]="passwordVisible() ? 'text' : 'password'"
+                  autocomplete="new-password" placeholder="Введите пароль ещё раз" minlength="12" maxlength="256" required />
+              </div>
+            }
+            @if (error()) { <p class="login-error" role="alert">{{ error() }}</p> }
+            <button class="login-submit" type="submit">{{ busy() ? 'Подождите…' : setupRequired() ? 'Создать доступ и войти' : 'Войти' }}<span aria-hidden="true">→</span></button>
+          </fieldset>
+        </form>
+      } @else {
+        <p class="login-error" role="alert">{{ error() }}</p>
+        <button class="login-submit" type="button" (click)="checkSession()">Попробовать ещё раз</button>
+      }
+      <a class="login-back" routerLink="/">← Вернуться на сайт</a>
+    </section>
+  </main>
+  <footer class="login-footer">Ovi Lab · Редактор проектов</footer>
+</div>

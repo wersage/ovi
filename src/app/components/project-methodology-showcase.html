@@ -1,0 +1,38 @@
+<section class="feature"
+  ><div class="feature__content"
+    ><div class="feature__copy" internalColumns="copy-columns"
+      ><project-heading
+        [title-rich]="titleRich()"
+        [second-line-rich]="titleSecondLineRich()"
+        data-cms-field="title"
+        [title]="title()"
+        [second-line]="titleSecondLine()"
+        [level]="headingStyle()"
+      ></project-heading
+      ><internal-divider slot="copy-columns" axis="vertical"></internal-divider>
+      @if (description()) {
+        <p
+          ><rich-heading-content
+            data-cms-field="description"
+            [text]="description()"
+            [document]="descriptionRich()"
+          ></rich-heading-content
+        ></p>
+      }</div
+    ><internal-divider slot="content"></internal-divider>
+    @if (imageSrc()) {
+      <figure class="methodology-showcase"
+        ><img data-cms-image="image-src" [src]="imageSrc()" [alt]="imageAlt()" [loading]="loading()"
+      /></figure>
+    }
+    @if (imageSrc() && note().trim()) {
+      <internal-divider slot="image-note"></internal-divider>
+    }
+    <project-note-card
+      data-cms-field="note"
+      [text]="note()"
+      [text-rich]="noteRich()"
+      [text-style]="noteStyle()"
+      card-class="methodology-note"
+    ></project-note-card></div
+></section>

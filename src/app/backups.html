@@ -1,0 +1,67 @@
+<div class="cms">
+  <aside class="sidebar">
+    <a class="brand" routerLink="/" aria-label="Ovi Lab — на главную"><img src="assets/cms/logo.svg" alt="" /><span class="brand-name">ovi<span>lab</span></span></a>
+    <nav class="project-sections" aria-label="Разделы редактора">
+      <a class="section-link" routerLink="/admin"><span class="section-icon"><ui-icon name="file" /></span><span>Проекты</span></a>
+      <a class="section-link nav-active" routerLink="/admin/backups" aria-current="page"><span class="section-icon"><ui-icon name="backup" /></span><span>Резервные копии</span></a>
+    </nav>
+    <a class="site-link" routerLink="/">Открыть сайт <img src="assets/cms/external.svg" alt="" /></a>
+  </aside>
+  <main class="workspace">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <span>Рабочее пространство</span><img src="assets/cms/chevron.svg" alt="" /><strong>Резервные копии</strong>
+      <cms-theme-toggle class="theme-slot" />
+      <button uiButton type="button" variant="ghost" (click)="logout()">Выйти</button>
+    </nav>
+    <header class="workspace-header backup-header">
+      <div><h1>Резервные копии</h1><p class="backup-intro">Сохраняйте данные проектов и скачивайте архивы на компьютер.</p></div>
+      <div class="catalog-actions">
+        <button uiButton type="button" [disabled]="loading() || starting()" (click)="load(true)"><ui-icon name="refresh" />Обновить</button>
+        <button uiButton type="button" variant="default" class="primary" [disabled]="loading() || creating() || starting()" (click)="create()"><ui-icon name="plus" />{{ creating() || starting() ? 'Создаём копию…' : 'Создать копию' }}</button>
+      </div>
+    </header>
+    <div class="feedback" aria-live="polite">
+      @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+      @if (message()) { <p class="success" role="status">{{ message() }}</p> }
+    </div>
+    <section class="backup-info" aria-label="Содержимое резервной копии">
+      <span class="backup-info-icon"><ui-icon name="backup" /></span>
+      <div><h2>Все сохранённые данные — в одном архиве</h2>
+        <p>Проекты, черновики, опубликованные страницы, оригиналы изображений и сохранённые настройки доступа. Кэш и предыдущие копии в архив не входят.</p>
+        <p>Перед созданием копии сохраните изменения в редакторе. В ZIP-архиве есть инструкция по восстановлению.</p>
+      </div>
+    </section>
+    @if (creating()) {
+      <div class="backup-progress" role="status"><span class="backup-spinner" aria-hidden="true"></span><div><strong>Создаём резервную копию</strong><p>Можно продолжить работу. Готовый архив появится в списке.</p></div></div>
+    }
+    <section class="backup-list" aria-label="Сохранённые резервные копии" [attr.aria-busy]="loading()">
+      <header class="backup-list-header"><h2>Сохранённые копии <span>{{ items().length }}</span></h2><span>{{ totalSize() }}</span></header>
+      @if (loading()) {
+        <p class="backup-empty" role="status">Загружаем резервные копии…</p>
+      } @else {
+        @for (backup of items(); track backup.id) {
+          <article class="backup-row">
+            <span class="backup-file-icon"><ui-icon name="backup" /></span>
+            <div class="backup-copy"><h3><time [attr.datetime]="backup.createdAt">{{ date(backup.createdAt) }}</time></h3><p>{{ size(backup.sizeBytes) }} · ZIP</p></div>
+            <div class="backup-row-actions">
+              <button uiButton type="button" [disabled]="!!downloading()" (click)="download(backup)"><ui-icon name="download" />{{ downloading() === backup.id ? 'Подготовка…' : 'Скачать' }}</button>
+              <button uiButton type="button" variant="ghost" class="backup-delete" [attr.aria-label]="'Удалить копию от ' + date(backup.createdAt)" (click)="askDelete(backup)"><ui-icon name="trash" /></button>
+            </div>
+          </article>
+        } @empty {
+          <div class="backup-empty"><ui-icon name="backup" /><h3>Пока нет резервных копий</h3><p>Создайте первую копию, чтобы сохранить текущее состояние проектов.</p></div>
+        }
+      }
+    </section>
+    <p class="backup-note">Копии хранятся на сервере проекта. Скачивайте важные архивы на другое устройство и удаляйте ненужные, чтобы освобождать место.</p>
+  </main>
+</div>
+<dialog #deleteDialog class="delete-dialog" aria-labelledby="backup-delete-title" (cancel)="removing() ? $event.preventDefault() : closeDelete()">
+  <h2 id="backup-delete-title">Удалить резервную копию?</h2>
+  @if (pendingDelete(); as backup) { <p>Копия от {{ date(backup.createdAt) }}, {{ size(backup.sizeBytes) }}. Это действие нельзя отменить. Данные проектов сохранятся.</p> }
+  @if (deleteError()) { <p class="error" role="alert">{{ deleteError() }}</p> }
+  <div class="delete-dialog-actions">
+    <button uiButton type="button" [disabled]="removing()" (click)="closeDelete()">Отмена</button>
+    <button uiButton type="button" variant="destructive" [disabled]="removing()" (click)="confirmDelete()">{{ removing() ? 'Удаляем…' : 'Удалить копию' }}</button>
+  </div>
+</dialog>

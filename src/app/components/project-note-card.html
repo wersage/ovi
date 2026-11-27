@@ -1,0 +1,20 @@
+@if (text().trim()) {
+  <div
+    [class]="'project-note-card ' + cardClass()"
+    [class.content-text--15]="textStyle() === 'text-15'"
+    [class.content-text--18-medium]="textStyle() === 'text-18-medium'"
+    [class.content-text--18-regular]="textStyle() === 'text-18-regular'"
+    [class.content-text--24]="textStyle() === 'text-24'"
+    [style.width]="width() || null"
+    [style.background-color]="background() || null"
+    [style.color]="color() || null"
+    [style.padding]="padding() || null"
+    [style.border-radius]="radius() || null"
+  >
+    @if (isHeading()) {
+      <project-heading [title]="text()" [title-rich]="textRich()" [level]="textStyle()"></project-heading>
+    } @else {
+      <rich-heading-content [text]="text()" [document]="textRich()"></rich-heading-content>
+    }
+  </div>
+}

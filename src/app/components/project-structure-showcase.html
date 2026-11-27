@@ -1,0 +1,46 @@
+<section class="feature"
+  ><div class="feature__content"
+    ><div class="feature__copy" internalColumns="copy-columns"
+      ><project-heading
+        [title-rich]="titleRich()"
+        [second-line-rich]="titleSecondLineRich()"
+        data-cms-field="title"
+        [title]="title()"
+        [second-line]="titleSecondLine()"
+        [level]="headingStyle()"
+      ></project-heading
+      ><internal-divider slot="copy-columns" axis="vertical"></internal-divider>
+      @if (description()) {
+        <p
+          ><rich-heading-content
+            data-cms-field="description"
+            [text]="description()"
+            [document]="descriptionRich()"
+          ></rich-heading-content
+        ></p>
+      }</div
+    ><internal-divider slot="content"></internal-divider
+    ><div class="structure-showcase">
+      @if (imageSrc()) {
+        <figure class="structure-showcase__visual"
+          ><img data-cms-image="image-src" [src]="imageSrc()" [alt]="imageAlt()" [loading]="loading()"
+        /></figure>
+      }
+      @if (imageSrc() && (firstNote().trim() || secondNote().trim())) {
+        <internal-divider slot="image-note"></internal-divider>
+      }
+      <div class="structure-showcase__notes" internalColumns="notes"
+        ><project-note-card
+          data-cms-field="first-note"
+          [text]="firstNote()"
+          [text-rich]="firstNoteRich()"
+          [text-style]="firstNoteStyle()"
+        ></project-note-card
+        ><internal-divider slot="notes" axis="vertical"></internal-divider
+        ><project-note-card
+          data-cms-field="second-note"
+          [text]="secondNote()"
+          [text-rich]="secondNoteRich()"
+          [text-style]="secondNoteStyle()"
+        ></project-note-card></div></div></div
+></section>

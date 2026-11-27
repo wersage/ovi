@@ -1,0 +1,574 @@
+@if (project(); as project) {
+  @if (positionSelection(); as selection) {
+    @if (positionBlock(); as block) {
+      <cms-element-mover
+        [block]="block"
+        [elementKey]="selection.key"
+        [grid]="grid()"
+        [busy]="busy()"
+        (transaction)="positionTransaction($event)"
+        (commit)="positionCommit($event)"
+      ></cms-element-mover>
+    }
+  }
+  <cms-grid-overlay
+    [settings]="grid()"
+    [width]="canvasWidth()"
+    [scrollTop]="scrollPosition()"
+  ></cms-grid-overlay>
+  @if (dividerBox(); as box) {
+    <div
+      class="canvas-divider-selection"
+      [class.canvas-divider-selection--width]="box.axis === 'vertical'"
+      [class.canvas-divider-selection--small]="box.size < 24"
+      [style.left.px]="box.left"
+      [style.top.px]="box.top"
+      [style.width.px]="box.width"
+      [style.height.px]="box.height"
+    >
+      @for (edge of dividerEdges; track edge) {
+        <button
+          type="button"
+          class="canvas-divider-edge"
+          [class.canvas-divider-edge--start]="edge === 'start'"
+          [class.canvas-divider-edge--end]="edge === 'end'"
+          role="slider"
+          [attr.aria-label]="
+            box.axis === 'vertical'
+              ? edge === 'start'
+                ? 'Ширина разделителя слева'
+                : 'Ширина разделителя справа'
+              : edge === 'start'
+                ? 'Высота разделителя сверху'
+                : 'Высота разделителя снизу'
+          "
+          [attr.aria-orientation]="box.axis === 'vertical' ? 'horizontal' : 'vertical'"
+          aria-valuemin="4"
+          aria-valuemax="600"
+          [attr.aria-valuenow]="box.size"
+          [attr.aria-valuetext]="box.size + ' px'"
+          title="Потяните за край · Alt — без привязки · Esc — отменить"
+          [disabled]="busy()"
+          (pointerdown)="startSpacerResize($event, edge)"
+          (keydown)="resizeSpacerKey($event, edge)"
+          ><span aria-hidden="true"></span
+        ></button>
+      }
+      <span class="canvas-divider-size" aria-hidden="true"
+        >{{ box.axis === 'vertical' ? 'Ширина' : 'Высота' }} {{ box.size }} px</span
+      >
+    </div>
+  }
+  @if (snapGuide(); as guide) {
+    <div
+      class="canvas-grid-guide"
+      [class.canvas-grid-guide--vertical]="guide.axis === 'vertical'"
+      [style.top.px]="guide.axis === 'horizontal' ? guide.line - scrollPosition() : 0"
+      [style.left.px]="guide.axis === 'vertical' ? guide.line : 0"
+      aria-hidden="true"
+      ><span>Привязка · {{ guide.size }} px</span></div
+    >
+  }
+  <main
+    class="canvas-page"
+    id="top"
+    cdkDropList
+    [cdkDropListData]="rowRoots(project.blocks)"
+    [cdkDropListDisabled]="busy()"
+    (cdkDropListDropped)="drop($event)"
+  >
+    @for (block of rowRoots(project.blocks); track block.id; let index = $index) {
+      <article
+        class="canvas-block"
+        [class.canvas-block--selected]="selectedId() === block.id"
+        [class.canvas-block--spacer]="block.type === 'spacer'"
+        [attr.data-block-id]="block.id"
+        cdkDrag
+        cdkDragLockAxis="y"
+        [cdkDragDisabled]="busy() || !!inline() || !!image() || !!spacerResize() || positionDragging()"
+        [cdkDragStartDelay]="{ touch: 180, mouse: 0 }"
+      >
+        <div class="canvas-block-tools">
+          <button
+            type="button"
+            cdkDragHandle
+            [attr.aria-label]="'Перетащить: ' + label(block)"
+            title="Перетащить блок"
+            >⠿</button
+          >
+          <button type="button" (click)="select(block.id)">{{ index + 1 }} · {{ label(block) }}</button>
+          <button
+            type="button"
+            [disabled]="index === 0 || busy()"
+            (click)="action('up', block.id)"
+            aria-label="Переместить блок выше"
+            >↑</button
+          >
+          <button
+            type="button"
+            [disabled]="index === rowRoots(project.blocks).length - 1 || busy()"
+            (click)="action('down', block.id)"
+            aria-label="Переместить блок ниже"
+            >↓</button
+          >
+          <button
+            type="button"
+            [disabled]="busy()"
+            (click)="action('duplicate', block.id)"
+            aria-label="Дублировать блок вниз"
+            title="Создать копию сразу под этим блоком"
+            >⧉</button
+          >
+          <button
+            type="button"
+            [disabled]="busy()"
+            (click)="action('delete', block.id)"
+            aria-label="Удалить блок"
+            >×</button
+          >
+        </div>
+        <project-block-row
+          [block]="block"
+          [blocks]="project.blocks"
+          [editable]="true"
+          [selectedId]="selectedId()"
+          [elementBlockId]="positionSelection()?.blockId ?? null"
+          [busy]="busy()"
+        ></project-block-row>
+        @if (block.type === 'spacer' && selectedId() === block.id) {
+          <span class="canvas-spacer-value" aria-hidden="true"
+            >{{ spacerHeightFor(block.fields, spacerScreen()) }} px</span
+          >
+        }
+        @if (
+          !block.fields['title'] &&
+          !block.fields['body'] &&
+          !block.fields['image-src'] &&
+          !block.fields['first'] &&
+          !block.fields['goal'] &&
+          block.type !== 'results-section' &&
+          block.type !== 'advantages-section' &&
+          block.type !== 'spacer' &&
+          block.type !== 'image-block' &&
+          block.type !== 'container'
+        ) {
+          <button class="canvas-empty" type="button" (click)="select(block.id)"
+            >Настроить {{ label(block).toLowerCase() }}</button
+          >
+        }
+        <div *cdkDragPreview class="canvas-drag-preview">{{ label(block) }}</div>
+      </article>
+    } @empty {
+      <div class="canvas-start">Добавьте первый блок из панели слева</div>
+    }
+  </main>
+} @else {
+  <p class="canvas-wait">Загружаем страницу редактора…</p>
+}
+@if (paletteDrag()) {
+  @if (paletteDrop(); as target) {
+    <div
+      class="canvas-palette-drop"
+      [class.canvas-palette-drop--internal]="!!target.innerBlockId || (!!target.rowParentId && !target.line)"
+      [style.height.px]="target.height || 3"
+      [style.top.px]="target.top"
+      [style.left.px]="target.left"
+      [style.width.px]="target.width"
+      role="status"
+      aria-live="polite"
+      ><span>{{
+        target.rowParentId
+          ? target.container
+            ? 'Добавить в блок'
+            : 'Добавить в блок по горизонтали'
+          : target.innerBlockId
+            ? 'Разделитель внутри компонента'
+            : 'Добавить «' + paletteLabel() + '»'
+      }}</span></div
+    >
+  }
+}
+@if (inline(); as active) {
+  @if (box(); as position) {
+    @if (inlineBlock(); as block) {
+      <div
+        class="canvas-inline"
+        [style.top.px]="position.top"
+        [style.left.px]="position.left"
+        [style.width.px]="position.width"
+        [style.font-family]="position.fontFamily"
+        [style.font-size]="position.fontSize"
+        [style.line-height]="position.lineHeight"
+        [style.font-weight]="position.fontWeight"
+        [style.color]="position.color"
+        [style.background-color]="position.background"
+      >
+        <button
+          class="canvas-inline-done"
+          type="button"
+          (click)="finish()"
+          aria-label="Закончить редактирование"
+          >✓</button
+        >
+        <cms-heading-editor
+          [inline]="true"
+          [showStyle]="!!active.styleKey"
+          [label]="active.label"
+          [normalStyleLabel]="active.key.includes('title') ? 'По умолчанию' : 'Обычный текст'"
+          [value]="block.fields[active.key] || ''"
+          [document]="block.fields[active.key + '-rich'] || ''"
+          [headingStyle]="
+            active.styleKey
+              ? block.fields[active.styleKey] ||
+                (block.type === 'heading-description' || block.type === 'results-section' ? 'h2' : '')
+              : ''
+          "
+          [disabled]="busy()"
+          (valueChange)="edit($event)"
+          (headingStyleChange)="style($event)"
+        ></cms-heading-editor>
+      </div>
+    }
+  }
+}
+@if (image(); as active) {
+  @if (imageBox(); as position) {
+    <div
+      class="canvas-image-selection"
+      aria-hidden="true"
+      [style.border-radius]="imageRadius()"
+      [style.top.px]="position.top"
+      [style.left.px]="position.left"
+      [style.width.px]="position.width"
+      [style.height.px]="position.height"
+    ></div>
+    <div
+      class="canvas-image-toolbar"
+      [style.top.px]="position.toolbarTop"
+      [style.left.px]="position.toolbarLeft"
+    >
+      <div class="canvas-image-actions" role="toolbar" aria-label="Редактирование изображения">
+        <input
+          #imageInput
+          type="file"
+          hidden
+          [accept]="
+            active.key.endsWith('-icon')
+              ? 'image/png,image/svg+xml,.png,.svg'
+              : 'image/png,image/jpeg,image/webp,image/svg+xml,.png,.jpg,.jpeg,.webp,.svg'
+          "
+          [disabled]="busy() || imageUploading()"
+          (change)="replaceImage($event)"
+        />
+        <button
+          type="button"
+          class="canvas-image-replace"
+          [disabled]="busy() || imageUploading()"
+          (click)="imageInput.click()"
+          aria-label="Заменить изображение"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 17V7m-4 4 4-4 4 4" />
+          </svg>
+          {{ imageUploading() ? 'Загружаем…' : 'Заменить' }}
+        </button>
+        <button
+          type="button"
+          [disabled]="busy() || imageUploading()"
+          [attr.aria-expanded]="imageAppearanceOpen()"
+          (click)="imageSettings()"
+          aria-label="Настройки изображения"
+          title="Скругление и обводка"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m9 3-1 3-3 1-2 3 2 2v2l-2 2 2 3 3 1 1 2h6l1-2 3-1 2-3-2-2v-2l2-2-2-3-3-1-1-3z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          (click)="finish()"
+          aria-label="Закончить редактирование изображения"
+          title="Закрыть · Esc"
+          >×</button
+        >
+      </div>
+      @if (imageAppearanceOpen()) {
+        <section class="canvas-image-appearance" aria-label="Скругление и обводка изображения">
+          <strong>Настройки изображения</strong>
+          @if (imageSize(); as size) {
+            <div class="canvas-image-group">
+              <span class="canvas-image-group-title">Размер блока, px</span>
+              <div class="canvas-image-group-grid">
+                <label
+                  ><span aria-hidden="true">Ш</span
+                  ><input
+                    type="number"
+                    min="48"
+                    max="4096"
+                    step="1"
+                    aria-label="Ширина блока изображения, px"
+                    [value]="size.width"
+                    [disabled]="busy()"
+                    (change)="imageDimension('width', $event)"
+                    (keydown.enter)="imageDimension('width', $event)"
+                /></label>
+                <label
+                  ><span aria-hidden="true">В</span
+                  ><input
+                    type="number"
+                    min="48"
+                    max="4096"
+                    step="1"
+                    aria-label="Высота блока изображения, px"
+                    [value]="size.height"
+                    [disabled]="busy()"
+                    (change)="imageDimension('height', $event)"
+                    (keydown.enter)="imageDimension('height', $event)"
+                /></label>
+              </div>
+              @if (size.customWidth || size.customHeight) {
+                <button
+                  type="button"
+                  class="canvas-image-size-reset"
+                  [disabled]="busy()"
+                  (click)="resetImageSize()"
+                >
+                  Авторазмер
+                </button>
+              }
+            </div>
+            <div class="canvas-image-group">
+              <span class="canvas-image-group-title">Масштабирование</span>
+              <select
+                class="canvas-image-fit"
+                aria-label="Масштабирование изображения"
+                [value]="imageFit()"
+                [disabled]="busy()"
+                (change)="imageFitChange($event)"
+              >
+                <option value="contain">Fit — показать целиком</option>
+                <option value="cover">Fill — заполнить блок</option>
+              </select>
+            </div>
+          }
+          <div class="canvas-image-group">
+            <span class="canvas-image-group-title">Скругление, px</span>
+            <div class="canvas-image-group-main">
+              @if (!imageCorners().independent) {
+                <label class="canvas-image-group-field"
+                  ><svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M2.5 2.5h11v11h-11z" stroke-dasharray="2 2" /></svg
+                  ><input
+                    type="number"
+                    min="0"
+                    max="240"
+                    step="1"
+                    aria-label="Скругление всех углов, px"
+                    [value]="imageAppearance().radius"
+                    [disabled]="busy()"
+                    (input)="imageNumber('radius', $event)"
+                    (change)="imageNumber('radius', $event, true)"
+                /></label>
+              } @else {
+                <span class="canvas-image-group-field canvas-image-group-mixed">Углы по отдельности</span>
+              }
+              <button
+                type="button"
+                class="canvas-image-group-toggle"
+                [class.canvas-image-group-toggle--on]="imageCorners().independent"
+                [attr.aria-pressed]="imageCorners().independent"
+                [disabled]="busy()"
+                (click)="toggleImageCorners()"
+                aria-label="Скругление каждого угла отдельно"
+                title="Скругление каждого угла отдельно"
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path
+                    d="M2.5 6V4a1.5 1.5 0 0 1 1.5-1.5h2M10 2.5h2A1.5 1.5 0 0 1 13.5 4v2M13.5 10v2a1.5 1.5 0 0 1-1.5 1.5h-2M6 13.5H4A1.5 1.5 0 0 1 2.5 12v-2"
+                  />
+                </svg>
+              </button>
+            </div>
+            @if (imageCorners().independent) {
+              <div class="canvas-image-group-grid">
+                <label
+                  ><span aria-hidden="true">┌</span
+                  ><input
+                    type="number"
+                    min="0"
+                    max="240"
+                    step="1"
+                    aria-label="Скругление: левый верхний угол, px"
+                    [value]="imageCorners().topLeft"
+                    [disabled]="busy()"
+                    (input)="imageCorner('top-left', $event)"
+                    (change)="imageCorner('top-left', $event, true)"
+                /></label>
+                <label
+                  ><span aria-hidden="true">┐</span
+                  ><input
+                    type="number"
+                    min="0"
+                    max="240"
+                    step="1"
+                    aria-label="Скругление: правый верхний угол, px"
+                    [value]="imageCorners().topRight"
+                    [disabled]="busy()"
+                    (input)="imageCorner('top-right', $event)"
+                    (change)="imageCorner('top-right', $event, true)"
+                /></label>
+                <label
+                  ><span aria-hidden="true">└</span
+                  ><input
+                    type="number"
+                    min="0"
+                    max="240"
+                    step="1"
+                    aria-label="Скругление: левый нижний угол, px"
+                    [value]="imageCorners().bottomLeft"
+                    [disabled]="busy()"
+                    (input)="imageCorner('bottom-left', $event)"
+                    (change)="imageCorner('bottom-left', $event, true)"
+                /></label>
+                <label
+                  ><span aria-hidden="true">┘</span
+                  ><input
+                    type="number"
+                    min="0"
+                    max="240"
+                    step="1"
+                    aria-label="Скругление: правый нижний угол, px"
+                    [value]="imageCorners().bottomRight"
+                    [disabled]="busy()"
+                    (input)="imageCorner('bottom-right', $event)"
+                    (change)="imageCorner('bottom-right', $event, true)"
+                /></label>
+              </div>
+            }
+          </div>
+          <div class="canvas-image-group">
+            <span class="canvas-image-group-title">Обводка, px</span>
+            <div class="canvas-image-group-main">
+              @if (!imageSides().independent) {
+                <label class="canvas-image-group-field"
+                  ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h11v11h-11z" /></svg
+                  ><input
+                    type="number"
+                    min="0"
+                    max="20"
+                    step="1"
+                    aria-label="Толщина обводки со всех сторон, px"
+                    [value]="imageAppearance().borderWidth"
+                    [disabled]="busy()"
+                    (input)="imageNumber('border-width', $event)"
+                    (change)="imageNumber('border-width', $event, true)"
+                /></label>
+              } @else {
+                <span class="canvas-image-group-field canvas-image-group-mixed">Стороны по отдельности</span>
+              }
+              <button
+                type="button"
+                class="canvas-image-group-toggle"
+                [class.canvas-image-group-toggle--on]="imageSides().independent"
+                [attr.aria-pressed]="imageSides().independent"
+                [disabled]="busy()"
+                (click)="toggleImageSides()"
+                aria-label="Обводка с каждой стороны отдельно"
+                title="Обводка с каждой стороны отдельно"
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M5 2.5h6M13.5 5v6M5 13.5h6M2.5 5v6" />
+                </svg>
+              </button>
+            </div>
+            @if (imageSides().independent) {
+              <div class="canvas-image-group-grid">
+                <label
+                  ><svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M4.5 4.5h8v8h-8z" stroke-dasharray="1.5 1.5" />
+                    <path d="M2 3v10" /></svg
+                  ><input
+                    type="number"
+                    min="0"
+                    max="20"
+                    step="1"
+                    aria-label="Обводка: слева, px"
+                    [value]="imageSides().left"
+                    [disabled]="busy()"
+                    (input)="imageSide('left', $event)"
+                    (change)="imageSide('left', $event, true)"
+                /></label>
+                <label
+                  ><svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M4.5 4.5h8v8h-8z" stroke-dasharray="1.5 1.5" />
+                    <path d="M3 2h10" /></svg
+                  ><input
+                    type="number"
+                    min="0"
+                    max="20"
+                    step="1"
+                    aria-label="Обводка: сверху, px"
+                    [value]="imageSides().top"
+                    [disabled]="busy()"
+                    (input)="imageSide('top', $event)"
+                    (change)="imageSide('top', $event, true)"
+                /></label>
+                <label
+                  ><svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M4.5 4.5h8v8h-8z" stroke-dasharray="1.5 1.5" />
+                    <path d="M14 3v10" /></svg
+                  ><input
+                    type="number"
+                    min="0"
+                    max="20"
+                    step="1"
+                    aria-label="Обводка: справа, px"
+                    [value]="imageSides().right"
+                    [disabled]="busy()"
+                    (input)="imageSide('right', $event)"
+                    (change)="imageSide('right', $event, true)"
+                /></label>
+                <label
+                  ><svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M4.5 4.5h8v8h-8z" stroke-dasharray="1.5 1.5" />
+                    <path d="M3 14h10" /></svg
+                  ><input
+                    type="number"
+                    min="0"
+                    max="20"
+                    step="1"
+                    aria-label="Обводка: снизу, px"
+                    [value]="imageSides().bottom"
+                    [disabled]="busy()"
+                    (input)="imageSide('bottom', $event)"
+                    (change)="imageSide('bottom', $event, true)"
+                /></label>
+              </div>
+            }
+          </div>
+          <div class="canvas-image-color"
+            ><span>Цвет обводки</span
+            ><cms-color-field
+              label="Цвет обводки"
+              fallback="#b8ccd1"
+              [value]="imageAppearance().borderColor"
+              [disabled]="busy()"
+              (valueChange)="imageAppearanceField('border-color', $event)"
+            ></cms-color-field
+          ></div>
+          <button type="button" [disabled]="busy()" (click)="resetImageAppearance()"
+            >Сбросить настройки</button
+          >
+        </section>
+      }
+      @if (imageUploading()) {
+        <p class="canvas-image-status" role="status">Загружаем изображение…</p>
+      }
+      @if (imageError()) {
+        <p class="canvas-image-error" role="alert">{{ imageError() }}</p>
+      }
+    </div>
+  }
+}

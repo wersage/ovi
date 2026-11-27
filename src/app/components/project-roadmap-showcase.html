@@ -1,0 +1,27 @@
+<section class="roadmap" [attr.aria-labelledby]="headingId()"
+  ><div class="roadmap__content"
+    ><project-heading
+      [title-rich]="titleRich()"
+      data-cms-field="title"
+      [title]="title()"
+      [level]="headingStyle()"
+      heading-class="roadmap__title"
+      [heading-id]="headingId()"
+    ></project-heading>
+    @if (imageSrc()) {
+      <internal-divider slot="content"></internal-divider
+      ><figure class="roadmap__visual"
+        ><img data-cms-image="image-src" [src]="imageSrc()" [alt]="imageAlt()" [loading]="loading()"
+      /></figure>
+    }
+    @if (imageSrc() && note().trim()) {
+      <internal-divider slot="image-note"></internal-divider>
+    }
+    <project-note-card
+      data-cms-field="note"
+      [text]="note()"
+      [text-rich]="noteRich()"
+      [text-style]="noteStyle()"
+      card-class="roadmap__note"
+    ></project-note-card></div
+></section>

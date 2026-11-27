@@ -1,0 +1,9 @@
+@for (line of lines(); track $index) {
+  <span class="rich-line" [class.rich-line--list]="!!line.marker" [style.margin-left.px]="(line.depth > 1 ? line.depth-1 : 0)*24">
+    @if (line.marker) {<span class="rich-marker" aria-hidden="true">{{line.marker}}</span>}
+    @for (run of line.runs; track $index) {
+      @if (run.href) {<a [href]="run.href" rel="noopener noreferrer"><span [class.rich-bold]="run.bold" [class.rich-italic]="run.italic" [class.rich-underline]="run.underline" [class.rich-strike]="run.strike" [style.color]="run.color">{{run.text}}</span></a>}
+      @else {<span [class.rich-bold]="run.bold" [class.rich-italic]="run.italic" [class.rich-underline]="run.underline" [class.rich-strike]="run.strike" [style.color]="run.color">{{run.text}}</span>}
+    }
+  </span>
+}

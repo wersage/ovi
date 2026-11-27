@@ -1,0 +1,177 @@
+<div class="heading-editor-label" [id]="labelId" [hidden]="inline">{{ label }}</div>
+<div
+  class="heading-editor"
+  [class.heading-editor--disabled]="disabled"
+  [class.heading-editor--inline]="inline"
+  [class.heading-editor--text-15]="headingStyle === 'text-15'"
+  [class.heading-editor--text-18-regular]="headingStyle === 'text-18-regular'"
+  [class.heading-editor--text-24]="headingStyle === 'text-24'"
+  [class.heading-editor--text-18-medium]="headingStyle === 'text-18-medium'"
+>
+  <div
+    class="heading-editor-toolbar"
+    role="toolbar"
+    [attr.aria-label]="'Форматирование: ' + label"
+    (mousedown)="$event.preventDefault()"
+  >
+    @if (showStyle) {
+      <select
+        class="heading-editor-style"
+        [attr.aria-label]="'Стиль: ' + label"
+        [value]="headingStyle"
+        [disabled]="disabled"
+        (mousedown)="$event.stopPropagation()"
+        (change)="headingStyleChange.emit(inputValue($event))"
+      >
+        <option value="">{{ normalStyleLabel }}</option>
+        <option value="text-15">Текст — 15/24</option>
+        <option value="text-18-medium">Текст — 18/24 Medium</option>
+        <option value="text-18-regular">Текст — 18/28 Regular</option>
+        <option value="text-24">Текст — 24/36</option>
+        <option value="h1">Заголовок 1 — 52/60</option>
+        <option value="h2">Заголовок 2 — 36/44</option>
+        <option value="h3">Заголовок 3 — 28/36</option>
+      </select>
+    }
+    <span class="heading-editor-divider" aria-hidden="true"></span>
+    <button
+      type="button"
+      aria-label="Жирный"
+      title="Жирный · Ctrl+B"
+      [attr.aria-pressed]="active('bold')"
+      [disabled]="disabled"
+      (click)="format('bold')"
+      ><b>B</b></button
+    >
+    <button
+      type="button"
+      aria-label="Курсив"
+      title="Курсив · Ctrl+I"
+      [attr.aria-pressed]="active('italic')"
+      [disabled]="disabled"
+      (click)="format('italic')"
+      ><i>I</i></button
+    >
+    <button
+      type="button"
+      aria-label="Подчёркнутый"
+      title="Подчёркнутый · Ctrl+U"
+      [attr.aria-pressed]="active('underline')"
+      [disabled]="disabled"
+      (click)="format('underline')"
+      ><u>U</u></button
+    >
+    <button
+      type="button"
+      aria-label="Зачёркнутый"
+      title="Зачёркнутый"
+      [attr.aria-pressed]="active('strike')"
+      [disabled]="disabled"
+      (click)="format('strike')"
+      ><s>S</s></button
+    >
+    <span class="heading-editor-divider" aria-hidden="true"></span>
+    <button
+      type="button"
+      aria-label="Ссылка"
+      title="Ссылка"
+      [attr.aria-pressed]="active('link')"
+      [attr.aria-expanded]="linkOpen()"
+      [disabled]="disabled"
+      (click)="openLink()"
+      ><svg viewBox="0 0 24 24">
+        <path
+          d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"
+        /></svg
+    ></button>
+    <button
+      type="button"
+      aria-label="Нумерованный список"
+      title="Нумерованный список"
+      [attr.aria-pressed]="active('orderedList')"
+      [disabled]="disabled"
+      (click)="format('orderedList')"
+      ><svg viewBox="0 0 24 24">
+        <path d="M10 6h11M10 12h11M10 18h11M3 3h1v6M3 9h3M3 15c0-3 4-3 4-1s-4 3-4 5h4" /></svg
+    ></button>
+    <button
+      type="button"
+      aria-label="Маркированный список"
+      title="Маркированный список"
+      [attr.aria-pressed]="active('bulletList')"
+      [disabled]="disabled"
+      (click)="format('bulletList')"
+      ><svg viewBox="0 0 24 24">
+        <path d="M9 6h12M9 12h12M9 18h12" />
+        <circle cx="4" cy="6" r="1" />
+        <circle cx="4" cy="12" r="1" />
+        <circle cx="4" cy="18" r="1" /></svg
+    ></button>
+    <button
+      type="button"
+      aria-label="Цвет текста"
+      title="Цвет текста"
+      [attr.aria-expanded]="colorOpen()"
+      [disabled]="disabled"
+      (click)="colorOpen.set(!colorOpen()); linkOpen.set(false)"
+      ><svg viewBox="0 0 24 24"><path d="m14 5 5 5M3 21l4-1L20 7a2 2 0 0 0-3-3L4 17l-1 4Z" /></svg
+    ></button>
+    <span class="heading-editor-divider" aria-hidden="true"></span>
+    <button
+      type="button"
+      aria-label="Сбросить форматирование"
+      title="Сбросить форматирование"
+      [disabled]="disabled"
+      (click)="format('clear')"
+      ><svg viewBox="0 0 24 24"><path d="M4 5h14M12 5l-4 14M16 14l5 5M21 14l-5 5" /></svg
+    ></button>
+    <button
+      type="button"
+      aria-label="Отменить действие"
+      title="Отменить · Ctrl+Z"
+      [disabled]="disabled || !canUndo()"
+      (click)="format('undo')"
+      ><svg viewBox="0 0 24 24"><path d="m7 5-4 4 4 4M3 9h11a6 6 0 0 1 0 12" /></svg
+    ></button>
+    <button
+      type="button"
+      aria-label="Повторить действие"
+      title="Повторить · Ctrl+Shift+Z"
+      [disabled]="disabled || !canRedo()"
+      (click)="format('redo')"
+      ><svg viewBox="0 0 24 24"><path d="m17 5 4 4-4 4M21 9H10a6 6 0 0 0 0 12" /></svg
+    ></button>
+  </div>
+  @if (linkOpen()) {
+    <div class="heading-editor-link" role="group" aria-label="Настройка ссылки">
+      <label
+        >Адрес ссылки<input
+          type="url"
+          [value]="linkValue()"
+          (input)="linkValue.set(inputValue($event))"
+          (keydown.enter)="$event.preventDefault(); applyLink()"
+          (keydown.escape)="linkOpen.set(false)"
+          placeholder="https://example.com"
+          [disabled]="disabled"
+      /></label>
+      <button type="button" (click)="applyLink()" [disabled]="disabled">Применить</button>
+      <button type="button" (click)="removeLink()" [disabled]="disabled">Убрать ссылку</button>
+      @if (linkError()) {
+        <p role="alert">{{ linkError() }}</p>
+      }
+    </div>
+  }
+  @if (colorOpen()) {
+    <div class="heading-editor-colors" role="group" aria-label="Выбор цвета текста">
+      <cms-color-field
+        label="Цвет текста"
+        fallback="#1a3a48"
+        [value]="currentColor()"
+        [disabled]="disabled"
+        (valueChange)="color($event)"
+      ></cms-color-field>
+      <button type="button" [disabled]="disabled" (click)="resetColor()">Сбросить цвет</button>
+    </div>
+  }
+  <div #surface></div>
+</div>

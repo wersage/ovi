@@ -1,0 +1,12 @@
+<ng-template #text>
+  @if (titleRich() || secondLineRich()) {
+    <rich-heading-content [text]="title()" [document]="titleRich()" [second-line]="secondLine()" [second-document]="secondLineRich()"></rich-heading-content>
+  } @else {
+    {{ title() }}@if (secondLine()) {<br>{{ secondLine() }}}
+  }
+</ng-template>
+@switch (tag()) {
+  @case ('h1') {<h1 [class]="classes()" [attr.id]="headingId() || null"><ng-container [ngTemplateOutlet]="text" /></h1>}
+  @case ('h2') {<h2 [class]="classes()" [attr.id]="headingId() || null"><ng-container [ngTemplateOutlet]="text" /></h2>}
+  @case ('h3') {<h3 [class]="classes()" [attr.id]="headingId() || null"><ng-container [ngTemplateOutlet]="text" /></h3>}
+}

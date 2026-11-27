@@ -1,0 +1,54 @@
+<main class="projects" id="top">
+  <h1>Портфолио</h1>
+  <nav class="project-filters" aria-label="Направления проектов">
+    @for (item of categories; track item) {
+      <button
+        type="button"
+        [class.active]="category() === item"
+        [attr.aria-pressed]="category() === item"
+        (click)="category.set(item)"
+        >{{ item }}</button
+      >
+    }
+  </nav>
+  @if (loading()) {
+    <p role="status">Загружаем проекты…</p>
+  } @else if (error()) {
+    <p role="alert">{{ error() }}</p
+    ><button class="retry" (click)="load()">Повторить</button>
+  } @else {
+    <div class="project-grid" aria-live="polite">
+      @for (project of filtered(); track project.slug) {
+        <a
+          class="project-card"
+          [routerLink]="['/projects', project.slug]"
+          [attr.aria-label]="'Открыть проект: ' + project.title"
+        >
+          <div class="project-cover">
+            @if (project.cover) {
+              <img
+                [src]="project.cover"
+                [attr.srcset]="coverSrcset(project.cover)"
+                sizes="411px"
+                alt=""
+                width="411"
+                height="500"
+                loading="lazy"
+              />
+            }
+          </div>
+          <h2>{{ project.title }}</h2>
+          <div class="project-tags">
+            @for (tag of tags(project); track $index) {
+              <span>{{ tag }}</span>
+            }
+          </div>
+        </a>
+      } @empty {
+        <p class="empty">{{
+          projects().length ? 'В этом направлении пока нет проектов.' : 'Скоро здесь появятся новые проекты.'
+        }}</p>
+      }
+    </div>
+  }
+</main>

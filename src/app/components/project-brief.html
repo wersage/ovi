@@ -1,0 +1,39 @@
+<internal-divider slot="before"></internal-divider>
+<section class="brief container" [class.brief--vertical]="layout() === 'vertical'" internalColumns="columns">
+  <article>
+    <project-heading
+      data-cms-field="goal-title"
+      heading-class="brief__title"
+      [title]="goalTitle()"
+      [title-rich]="goalTitleRich()"
+      [level]="goalHeadingStyle()"
+    ></project-heading>
+    <internal-divider slot="goal-text"></internal-divider>
+    <p
+      ><rich-heading-content
+        data-cms-field="goal"
+        [text]="goal()"
+        [document]="goalRich()"
+      ></rich-heading-content
+    ></p>
+  </article>
+  <internal-divider slot="columns" axis="vertical"></internal-divider>
+  <article>
+    <project-heading
+      data-cms-field="task-title"
+      heading-class="brief__title"
+      [title]="taskTitle()"
+      [title-rich]="taskTitleRich()"
+      [level]="taskHeadingStyle()"
+    ></project-heading>
+    <internal-divider slot="task-text"></internal-divider>
+    <p
+      ><rich-heading-content
+        data-cms-field="task"
+        [text]="task()"
+        [document]="taskRich()"
+      ></rich-heading-content
+    ></p>
+  </article>
+</section>
+<internal-divider slot="after"></internal-divider>

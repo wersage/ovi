@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.angular/
+out-tsc/
+data/
+backups/
+.env
+.env.*
+!.env.example
+*.log

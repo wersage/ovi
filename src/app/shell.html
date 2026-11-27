@@ -1,0 +1,22 @@
+<header class="site-header">
+  <a class="site-header__logo" routerLink="/" aria-label="На главную">
+    <img src="assets/shared/icons/concept-logo.svg" alt="Концепт Коммуникации" width="122" height="48" />
+  </a>
+  <nav class="site-header__nav" aria-label="Основная навигация">
+    <a routerLink="/">Портфолио</a>
+    <a routerLink="/" fragment="contacts">Контакты</a>
+    <a class="pill" href="mailto:info@conceptcom.ru">Обсудить проект</a>
+  </nav>
+</header>
+
+<router-outlet></router-outlet>
+<footer id="contacts" class="site-footer">
+  <p>ООО Агентство «Концепт Коммуникации»</p>
+  <p>ОГРН: 1107746949100</p>
+  <a
+    href="https://conceptcom.ru/src/assets/files/politika_konfidencialnosti_polzovatelskoe_soglashenie.pdf"
+    target="_blank"
+    rel="noopener"
+    >Правовая информация</a
+  >
+</footer>

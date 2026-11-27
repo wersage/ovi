@@ -1,0 +1,26 @@
+/* Keep the component's titles consistent for every saved heading level. */
+project-brief .brief .brief__title {
+  margin: 0;
+  font:
+    500 20px/24px Geometria,
+    'Segoe UI',
+    sans-serif;
+  color: #1a3a48;
+}
+
+/* A list in the goal or the task looks like the "bullet list" element: a blue dot in a 28px box, the text 36px from
+   the left edge, the items 16px apart. */
+project-brief .brief p .rich-line.rich-line--list {
+  min-height: 28px;
+  padding-left: 36px;
+}
+project-brief .brief p .rich-line.rich-line--list + .rich-line.rich-line--list {
+  margin-top: 16px;
+}
+project-brief .brief p .rich-line--list .rich-marker {
+  top: 0;
+  width: 28px;
+  height: 28px;
+  font-size: 0;
+  background: radial-gradient(circle at center, #3f71bc 0, #3f71bc 4px, transparent 4.5px);
+}

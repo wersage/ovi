@@ -1,0 +1,822 @@
+<div class="cms">
+  <aside class="sidebar">
+    <a class="brand" routerLink="/"
+      ><img src="assets/cms/logo.svg" alt="" /><span class="brand-name">ovi<span>lab</span></span></a
+    >
+    <nav class="project-sections" aria-label="Разделы проектов">
+      @for (item of sections; track item.id) {
+        <button
+          uiButton
+          variant="ghost"
+          class="section-link"
+          [class.nav-active]="section() === item.id"
+          [attr.aria-current]="section() === item.id ? 'page' : null"
+          [disabled]="busy() || loading()"
+          (click)="switchSection(item.id)"
+          ><span class="section-icon"
+            ><img
+              [src]="
+                'assets/cms/' +
+                (item.id === 'published' ? 'published' : item.id === 'scheduled' ? 'calendar' : 'draft') +
+                '.svg'
+              "
+              alt="" /></span
+          ><span>{{ item.label }}</span
+          ><span class="count">{{ count(item.id) }}</span></button
+        >
+      }
+      <a class="section-link backup-nav-link" routerLink="/admin/backups"><span class="section-icon"><ui-icon name="backup" /></span><span>Резервные копии</span></a>
+    </nav>
+    <a class="site-link" routerLink="/">Открыть сайт <img src="assets/cms/external.svg" alt="" /></a>
+  </aside>
+  <main class="workspace"
+    ><nav class="breadcrumbs" aria-label="Хлебные крошки"
+      ><span>Рабочее пространство</span><img src="assets/cms/chevron.svg" alt="" /><strong>{{
+        sectionLabel()
+      }}</strong
+      ><cms-theme-toggle class="theme-slot"></cms-theme-toggle>
+      <button uiButton type="button" variant="ghost" [disabled]="busy()" (click)="logout()">Выйти</button></nav
+    >
+    <header class="workspace-header"
+      ><div>
+        @if (editingId) {
+          <button uiButton variant="ghost" class="back-to-projects" (click)="back()" [disabled]="busy()"
+            >← {{ sectionLabel() }}</button
+          ><h1>Редактор проекта</h1
+          ><a uiButton [routerLink]="['/admin/projects', editingId, 'visual']">Визуальный редактор</a>
+        } @else {
+          <h1>{{ sectionLabel() }}</h1>
+        }
+      </div>
+      @if (!editingId) {
+        <div class="catalog-actions"
+          ><button uiButton (click)="load()" [disabled]="busy() || loading()"
+            ><img src="assets/cms/refresh.svg" alt="" />Обновить</button
+          ><button
+            uiButton
+            variant="default"
+            class="primary"
+            (click)="create()"
+            [disabled]="busy() || loading()"
+            ><img src="assets/cms/plus.svg" alt="" />Новый проект</button
+          ></div
+        >
+      }
+    </header>
+    <div class="feedback" aria-live="polite">
+      @if (error()) {
+        <p class="error" role="alert">{{ error() }}</p>
+      }
+      @if (message()) {
+        <p class="success">{{ message() }}</p>
+      }
+    </div>
+    @if (loading()) {
+      <p role="status">Загружаем проекты…</p>
+    } @else {
+      <div class="editor-layout" [class.catalog-view]="!editingId" [class.detail-view]="!!editingId">
+        @if (!editingId) {
+          <section class="project-list" aria-label="Список проектов">
+            <div
+              class="project-rows"
+              cdkDropList
+              [cdkDropListData]="filtered()"
+              [cdkDropListDisabled]="busy()"
+              (cdkDropListDropped)="dropProject($event)"
+            >
+              @for (record of filtered(); track record.id; let index = $index) {
+                <article
+                  class="list-card"
+                  cdkDrag
+                  cdkDragLockAxis="y"
+                  cdkDragPreviewContainer="parent"
+                  [cdkDragData]="record"
+                  [cdkDragStartDelay]="{ touch: 150, mouse: 0 }"
+                >
+                  <button
+                    uiButton
+                    variant="ghost"
+                    class="drag-handle"
+                    cdkDragHandle
+                    [disabled]="busy()"
+                    [attr.aria-label]="'Перетащить проект: ' + record.draft.title"
+                    title="Потяните, чтобы переместить проект"
+                    ><img src="assets/cms/grip.svg" alt=""
+                  /></button>
+                  <span class="project-number">{{
+                    projectPosition(record, index).toString().padStart(2, '0')
+                  }}</span>
+                  <button uiButton class="select-project" (click)="choose(record)" [disabled]="busy()"
+                    ><div class="thumbnail">
+                      @if (record.draft.cover) {
+                        <img [src]="record.draft.cover" alt="" />
+                      } @else {
+                        <ui-icon name="image" />
+                      }</div
+                    ><span class="list-copy"
+                      ><strong>{{ record.draft.title }}</strong
+                      ><span
+                        uiBadge
+                        class="status"
+                        [class.live]="status(record) === 'published'"
+                        [class.scheduled]="!!record.scheduled"
+                        >{{ statusLabel(record) }}</span
+                      ></span
+                    ></button
+                  >
+                </article>
+              } @empty {
+                <p class="empty-small">В этом разделе пока нет проектов.</p>
+              }
+            </div>
+          </section>
+        } @else {
+          @if (draft(); as project) {
+            <section uiCard class="editor" aria-label="Редактор проекта">
+              <div class="editor-top"
+                ><div
+                  ><span class="eyebrow">Редактор проекта</span
+                  ><h2>{{ project.title || 'Новый проект' }}</h2></div
+                ><div class="editor-actions"
+                  ><span uiBadge class="status" [class.live]="selected()?.published">{{
+                    dirty()
+                      ? 'Не сохранено'
+                      : selected()?.scheduled
+                        ? 'Запланирован'
+                        : hasUnpublished()
+                          ? 'Есть изменения'
+                          : selected()?.published
+                            ? 'Опубликован'
+                            : 'Черновик'
+                  }}</span
+                  ><button uiButton class="danger-text" (click)="deleteDialog.showModal()" [disabled]="busy()"
+                    ><ui-icon name="trash" />Удалить проект</button
+                  ></div
+                ></div
+              >
+              <fieldset [disabled]="busy()">
+                <section class="form-section"
+                  ><div class="section-heading"
+                    ><span class="step"><ui-icon name="image" /></span
+                    ><div><h3>Карточка проекта</h3><p>Так проект выглядит на главной странице.</p></div></div
+                  >
+                  <label
+                    >Название<input
+                      uiInput
+                      [value]="project.title"
+                      (input)="change('title', value($event))"
+                      maxlength="200"
+                      placeholder="Название проекта"
+                  /></label>
+                  <div class="two-columns"
+                    ><label
+                      >Адрес страницы<input
+                        uiInput
+                        [value]="project.slug"
+                        (input)="change('slug', value($event))"
+                        placeholder="project-name"
+                        spellcheck="false"
+                      /><span class="input-prefix">/projects/</span></label
+                    ><label
+                      >Категория<input
+                        uiInput
+                        [value]="project.category"
+                        (input)="change('category', value($event))"
+                        placeholder="Например, корпоративные приложения" /></label
+                  ></div>
+                  <label
+                    >Краткое описание<textarea
+                      uiInput
+                      rows="3"
+                      [value]="project.description"
+                      (input)="change('description', value($event))"
+                      placeholder="Какую задачу решает проект"
+                    ></textarea>
+                  </label>
+                  <div class="cover-editor"
+                    ><div class="cover-preview">
+                      @if (project.cover) {
+                        <img [src]="project.cover" alt="Обложка проекта" />
+                      } @else {
+                        <span>Обложка проекта</span>
+                      }</div
+                    ><div
+                      ><label class="upload"
+                        ><ui-icon name="upload" />Загрузить обложку<input
+                          type="file"
+                          accept="image/png,image/jpeg,image/webp"
+                          (change)="upload($event)" /></label
+                      ><p class="hint">PNG, JPG или WebP · до 10 МБ</p>
+                      @if (project.cover) {
+                        <button uiButton variant="ghost" class="text-button" (click)="change('cover', '')"
+                          >Убрать обложку</button
+                        >
+                      }
+                    </div></div
+                  >
+                </section>
+                <section class="form-section"
+                  ><div class="section-heading"
+                    ><span class="step"><ui-icon name="layers" /></span
+                    ><div
+                      ><h3>Детальная страница</h3
+                      ><p
+                        >Перетаскивайте блоки за ручку слева. Нажмите на карточку, чтобы раскрыть её.</p
+                      ></div
+                    ></div
+                  >
+                  <div
+                    class="blocks"
+                    cdkDropList
+                    [cdkDropListData]="project.blocks"
+                    [cdkDropListDisabled]="busy()"
+                    (cdkDropListDropped)="dropBlock($event)"
+                  >
+                    @for (block of project.blocks; track block.id; let index = $index) {
+                      <article
+                        class="block"
+                        cdkDrag
+                        cdkDragLockAxis="y"
+                        cdkDragPreviewContainer="parent"
+                        [cdkDragData]="block"
+                        [cdkDragStartDelay]="{ touch: 150, mouse: 0 }"
+                        ><div class="block-heading"
+                          ><button
+                            uiButton
+                            variant="ghost"
+                            type="button"
+                            cdkDragHandle
+                            class="drag-handle"
+                            [disabled]="busy()"
+                            [attr.aria-label]="'Перетащить блок: ' + schema(block.type).label"
+                            title="Потяните, чтобы переместить блок"
+                            ><svg
+                              width="16"
+                              height="20"
+                              viewBox="0 0 16 20"
+                              fill="currentColor"
+                              aria-hidden="true"
+                            >
+                              <circle cx="5" cy="5" r="1.3" />
+                              <circle cx="11" cy="5" r="1.3" />
+                              <circle cx="5" cy="10" r="1.3" />
+                              <circle cx="11" cy="10" r="1.3" />
+                              <circle cx="5" cy="15" r="1.3" />
+                              <circle cx="11" cy="15" r="1.3" /></svg></button
+                          ><button
+                            uiButton
+                            class="block-toggle"
+                            (click)="expanded.set(expanded() === block.id ? null : block.id)"
+                            [attr.aria-expanded]="expanded() === block.id"
+                            ><span class="block-number">{{ index + 1 }}</span
+                            ><span
+                              ><strong>{{ schema(block.type).label }}</strong
+                              ><small>{{
+                                block.fields['title'] ||
+                                  block.fields['first'] ||
+                                  block.fields['image-alt'] ||
+                                  'Настроить содержимое'
+                              }}</small></span
+                            ></button
+                          ><div class="block-actions"
+                            ><button
+                              uiButton
+                              type="button"
+                              class="danger-text"
+                              [disabled]="busy()"
+                              (click)="requestBlockDeletion(block, deleteBlockDialog)"
+                              [attr.aria-label]="'Удалить блок: ' + schema(block.type).label"
+                              title="Удалить блок"
+                              ><ui-icon name="trash" /></button></div
+                        ></div>
+                        @if (expanded() === block.id) {
+                          <div class="block-fields">
+                            @for (spec of schema(block.type).fields; track spec.key) {
+                              @if (spec.key === 'background-tone') {
+                                <label
+                                  >{{ spec.label
+                                  }}<select
+                                    uiInput
+                                    [value]="block.fields[spec.key] || 'dark'"
+                                    (change)="field(block.id, spec.key, value($event))"
+                                    ><option value="dark">Тёмный — белые кнопка и заголовок</option
+                                    ><option value="light"
+                                      >Светлый — тёмные кнопка и заголовок</option
+                                    ></select
+                                  ></label
+                                >
+                              } @else if (
+                                spec.key === 'white' &&
+                                (block.type === 'heading' ||
+                                  block.type === 'edge-visual' ||
+                                  block.type === 'spacer')
+                              ) {
+                                <div class="toggle-field"
+                                  ><span [id]="'white-label-' + block.id">{{ spec.label }}</span
+                                  ><button
+                                    type="button"
+                                    role="switch"
+                                    class="toggle-switch"
+                                    [attr.aria-checked]="block.fields['white'] === 'true'"
+                                    [attr.aria-labelledby]="'white-label-' + block.id"
+                                    (click)="
+                                      field(
+                                        block.id,
+                                        'white',
+                                        block.fields['white'] === 'true' ? 'false' : 'true'
+                                      )
+                                    "
+                                    ><span class="toggle-thumb" aria-hidden="true"></span></button
+                                ></div>
+                              } @else if (spec.key === 'white') {
+                                <label class="checkbox"
+                                  ><input
+                                    uiInput
+                                    type="checkbox"
+                                    [checked]="block.fields['white'] === 'true'"
+                                    (change)="
+                                      field(
+                                        block.id,
+                                        'white',
+                                        block.fields['white'] === 'true' ? 'false' : 'true'
+                                      )
+                                    "
+                                  />Белый фон</label
+                                >
+                              } @else if (block.type === 'spacer' && spec.key === 'height') {
+                                <cms-spacer-presets
+                                  [value]="spacerHeight(block.fields['height'])"
+                                  [disabled]="busy()"
+                                  (sizeChange)="setSpacerPreset(block.id, $event)"
+                                ></cms-spacer-presets>
+                                <label
+                                  >{{ spec.label
+                                  }}<input
+                                    uiInput
+                                    type="number"
+                                    min="4"
+                                    max="600"
+                                    step="1"
+                                    [value]="spacerHeight(block.fields['height'])"
+                                    (input)="inputSpacerHeight(block.id, value($event))"
+                                    (change)="setSpacerHeight(block.id, value($event))"
+                                /></label>
+                                <input
+                                  class="spacer-height-range"
+                                  type="range"
+                                  min="4"
+                                  max="600"
+                                  step="4"
+                                  aria-label="Высота разделителя"
+                                  [value]="spacerHeight(block.fields['height'])"
+                                  (input)="setSpacerHeight(block.id, value($event))"
+                                />
+                                <p class="hint">Расстояние между соседними блоками. От 4 до 600 px.</p>
+                              } @else if (spec.key === 'image-fit') {
+                                <label
+                                  >{{ spec.label
+                                  }}<select
+                                    uiInput
+                                    [value]="block.fields['image-fit'] || 'cover'"
+                                    (change)="field(block.id, 'image-fit', value($event))"
+                                    ><option value="cover">Заполнить область</option
+                                    ><option value="contain">Показать целиком</option></select
+                                  ></label
+                                >
+                              } @else if (spec.key === 'image-position') {
+                                <label
+                                  >{{ spec.label
+                                  }}<select
+                                    uiInput
+                                    [value]="block.fields['image-position'] || 'right'"
+                                    (change)="field(block.id, 'image-position', value($event))"
+                                    ><option value="right">Справа от текста</option
+                                    ><option value="left">Слева от текста</option></select
+                                  ></label
+                                >
+                              } @else if (spec.key === 'description-list') {
+                                <label class="checkbox"
+                                  ><input
+                                    uiInput
+                                    type="checkbox"
+                                    [checked]="block.fields['description-list'] === 'true'"
+                                    [disabled]="busy()"
+                                    (change)="field(block.id, 'description-list', block.fields['description-list'] === 'true' ? 'false' : 'true')"
+                                  />{{ spec.label }}</label
+                                >
+                              } @else if (spec.key === 'title-enabled') {
+                                <label class="checkbox"
+                                  ><input
+                                    uiInput
+                                    type="checkbox"
+                                    [checked]="block.fields['title-enabled'] !== 'false'"
+                                    [disabled]="busy()"
+                                    (change)="field(block.id, 'title-enabled', block.fields['title-enabled'] === 'false' ? 'true' : 'false')"
+                                  />Показывать заголовок</label
+                                >
+                              } @else if (block.type === 'bullet-list' && spec.key === 'title' && block.fields['title-enabled'] === 'false') {
+                              } @else if (spec.key === 'brief-layout') {
+                                <label
+                                  >{{ spec.label
+                                  }}<select
+                                    uiInput
+                                    [value]="block.fields['brief-layout'] || 'horizontal'"
+                                    (change)="setBriefLayout(block.id, value($event))"
+                                    ><option value="horizontal">По горизонтали — в две колонки</option
+                                    ><option value="vertical">По вертикали — друг под другом</option></select
+                                  ></label
+                                >
+                              } @else if (
+                                spec.key === 'image-layout' ||
+                                spec.key === 'text-layout' ||
+                                spec.key === 'note-layout'
+                              ) {
+                                <label
+                                  >{{ spec.label
+                                  }}<select
+                                    uiInput
+                                    [value]="block.fields[spec.key] || 'vertical'"
+                                    (change)="field(block.id, spec.key, value($event))"
+                                    ><option value="vertical">По вертикали — друг под другом</option
+                                    ><option value="horizontal">По горизонтали — в один ряд</option></select
+                                  ></label
+                                >
+                              } @else if (spec.key === 'image-src') {
+                                <div class="block-image">
+                                  @if (block.fields['image-src']) {
+                                    <img [src]="block.fields['image-src']" alt="Изображение блока" />
+                                  } @else {
+                                    <div class="block-image-empty"
+                                      ><ui-icon name="image" />Изображение не добавлено</div
+                                    >
+                                  }
+                                  <div class="block-image-actions">
+                                    <label class="upload"
+                                      ><ui-icon name="upload" />Загрузить изображение<input
+                                        type="file"
+                                        accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                                        (change)="upload($event, block.id)"
+                                    /></label>
+                                    @if (block.fields['image-src']) {
+                                      <button
+                                        uiButton
+                                        type="button"
+                                        class="danger-text"
+                                        [disabled]="busy()"
+                                        (click)="removeImage(block.id)"
+                                        ><ui-icon name="trash" />{{
+                                          removingImage() === block.id ? 'Удаляем…' : 'Удалить изображение'
+                                        }}</button
+                                      >
+                                    }
+                                  </div>
+                                  <p class="hint">PNG, JPG, WebP или SVG · до 10 МБ</p>
+                                  @if (imageRemovalError()?.blockId === block.id) {
+                                    <p class="error image-removal-error" role="alert">{{
+                                      imageRemovalError()?.message
+                                    }}</p>
+                                  }
+                                </div>
+                              } @else if (
+                                spec.key === 'body' || spec.key === 'note' || spec.key.endsWith('-note')
+                              ) {
+                                <cms-heading-editor
+                                  [label]="spec.label"
+                                  normalStyleLabel="Обычный текст"
+                                  [value]="block.fields[spec.key] || ''"
+                                  [document]="block.fields[spec.key + '-rich'] || ''"
+                                  [headingStyle]="block.fields[spec.key + '-style'] || ''"
+                                  [disabled]="busy()"
+                                  (valueChange)="richField(block.id, spec.key, $event)"
+                                  (headingStyleChange)="field(block.id, spec.key + '-style', $event)"
+                                ></cms-heading-editor>
+                                @if (spec.key === 'body') {
+                                  <p class="hint">
+                                    @if (block.type !== 'text-block' && block.type !== 'note-card' && block.type !== 'bullet-list') {
+                                      Текст отображается рядом с изображением.
+                                    }
+                                    Можно использовать форматирование, ссылки и списки.</p
+                                  >
+                                } @else {
+                                  <p class="hint"
+                                    >Необязательно. Заметка появится под изображением; пустое поле не
+                                    отображается на сайте.</p
+                                  >
+                                }
+                              } @else if (spec.key === 'title' || spec.key.endsWith('-title')) {
+                                <cms-heading-editor
+                                  [headingStyle]="block.fields[headingStyleKey(spec.key)] || ''"
+                                  (headingStyleChange)="field(block.id, headingStyleKey(spec.key), $event)"
+                                  [label]="spec.label"
+                                  [value]="block.fields[spec.key] || ''"
+                                  [document]="block.fields[spec.key + '-rich'] || ''"
+                                  [disabled]="busy()"
+                                  (valueChange)="richField(block.id, spec.key, $event)"
+                                ></cms-heading-editor>
+                              } @else {
+                                <label
+                                  >{{ spec.label
+                                  }}<textarea
+                                    uiInput
+                                    [rows]="spec.key.includes('title') || spec.key === 'image-alt' ? 2 : 3"
+                                    [value]="block.fields[spec.key] || ''"
+                                    (input)="field(block.id, spec.key, value($event))"
+                                  ></textarea>
+                                </label>
+                              }
+                            }
+                            <cms-internal-dividers
+                              [block]="block"
+                              [disabled]="busy()"
+                              (dividerChange)="internalDivider(block.id, $event)"
+                            ></cms-internal-dividers>
+                            @if (block.type === 'results-section' || block.type === 'advantages-section') {
+                              <div class="result-editors">
+                                @for (
+                                  item of resultItems(block.fields);
+                                  track item.key;
+                                  let resultIndex = $index
+                                ) {
+                                  <div class="result-editor">
+                                    <div class="result-editor-heading">
+                                      <strong>{{ block.type === 'advantages-section' ? 'Преимущество' : 'Результат' }} {{ resultIndex + 1 }}</strong>
+                                      <button
+                                        uiButton
+                                        variant="ghost"
+                                        type="button"
+                                        class="danger-text"
+                                        [disabled]="resultItems(block.fields).length === 1"
+                                        (click)="removeResult(block.id, item.key)"
+                                        [attr.aria-label]="'Удалить результат ' + (resultIndex + 1)"
+                                        ><ui-icon name="trash"
+                                      /></button>
+                                    </div>
+                                    <label class="result-editor-text"
+                                      >Текст {{ block.type === 'advantages-section' ? 'преимущества' : 'результата' }} {{ resultIndex + 1 }}<textarea
+                                        uiInput
+                                        rows="3"
+                                        maxlength="20000"
+                                        [value]="item.text"
+                                        (input)="field(block.id, item.key, value($event))"
+                                        placeholder="Какого результата удалось достичь"
+                                      ></textarea>
+                                    </label>
+                                    <div class="result-icon-editor">
+                                      <div class="result-icon-preview">
+                                        @if (item.icon) {
+                                          <img
+                                            [src]="item.icon"
+                                            alt="Иконка результата"
+                                            width="32"
+                                            height="32"
+                                          />
+                                        } @else {
+                                          <ui-icon name="image" />
+                                        }
+                                      </div>
+                                      <label class="upload"
+                                        ><ui-icon name="upload" />{{
+                                          item.icon ? 'Заменить иконку' : 'Загрузить иконку'
+                                        }}<input
+                                          type="file"
+                                          accept="image/png,image/svg+xml,.png,.svg"
+                                          [attr.aria-label]="
+                                            'Загрузить иконку результата ' + (resultIndex + 1)
+                                          "
+                                          (change)="uploadResultIcon($event, block.id, item.key)"
+                                      /></label>
+                                      @if (item.icon) {
+                                        <button
+                                          uiButton
+                                          variant="ghost"
+                                          type="button"
+                                          (click)="field(block.id, item.key + '-icon', '')"
+                                          [attr.aria-label]="'Убрать иконку результата ' + (resultIndex + 1)"
+                                          >Убрать</button
+                                        >
+                                      }
+                                    </div>
+                                    <p class="hint">PNG или SVG · до 10 МБ</p>
+                                  </div>
+                                }
+                              </div>
+                              <button uiButton type="button" class="add-result" (click)="addResult(block.id)"
+                                ><ui-icon name="plus" />{{ block.type === 'advantages-section' ? 'Добавить преимущество' : 'Добавить результат' }}</button
+                              >
+                              @if (block.type === 'advantages-section') {
+                              <label
+                                >Колонок в сетке (ширина карточек)<select
+                                  uiInput
+                                  [value]="block.fields['columns-count'] || '3'"
+                                  (change)="field(block.id, 'columns-count', value($event))"
+                                  ><option value="2">2</option><option value="3">3</option><option value="4">4</option></select
+                                ></label
+                              >
+                              } @else {
+                              <div class="results-description-editor">
+                                <div class="toggle-field"
+                                  ><span [id]="'description-label-' + block.id"
+                                    >Описание под результатами</span
+                                  ><button
+                                    type="button"
+                                    role="switch"
+                                    class="toggle-switch"
+                                    [attr.aria-checked]="block.fields['description-enabled'] === 'true'"
+                                    [attr.aria-labelledby]="'description-label-' + block.id"
+                                    (click)="
+                                      field(
+                                        block.id,
+                                        'description-enabled',
+                                        block.fields['description-enabled'] === 'true' ? 'false' : 'true'
+                                      )
+                                    "
+                                    ><span class="toggle-thumb" aria-hidden="true"></span></button
+                                ></div>
+                                @if (block.fields['description-enabled'] === 'true') {
+                                  <label
+                                    >Текст описания<textarea
+                                      uiInput
+                                      rows="4"
+                                      maxlength="20000"
+                                      [value]="block.fields['description'] || ''"
+                                      (input)="field(block.id, 'description', value($event))"
+                                      placeholder="Дополнительный текст под списком результатов"
+                                    ></textarea>
+                                  </label>
+                                }
+                              </div>
+                              }
+                            }
+                          </div>
+                        }
+                      </article>
+                    } @empty {
+                      <div class="empty-blocks"
+                        >Страница пока пустая. Начните с обложки или текстового блока.</div
+                      >
+                    }
+                  </div>
+                  <div class="add-block"
+                    ><label class="sr-only" for="block-type">Тип нового блока</label
+                    ><select uiInput id="block-type" (change)="blockType = value($event)" [value]="blockType">
+                      @for (type of types; track type.type) {
+                        <option [value]="type.type" [selected]="type.type === blockType">{{
+                          type.label
+                        }}</option>
+                      }</select
+                    ><button uiButton (click)="addBlock()"><ui-icon name="plus" /> Добавить блок</button></div
+                  >
+                </section>
+              </fieldset>
+              <section class="schedule-panel" aria-label="Отложенная публикация">
+                <h3><ui-icon name="calendar" /> Отложенная публикация</h3>
+                @if (selected()?.scheduled; as scheduled) {
+                  <p
+                    >Запланировано на <strong>{{ dateLabel(scheduled.at) }}</strong
+                    >.</p
+                  ><p class="hint"
+                    >Будет опубликована версия, сохранённая при планировании. Чтобы включить новые правки,
+                    обновите расписание.</p
+                  >
+                }
+                <div class="schedule-controls"
+                  ><label
+                    >Дата и время<input
+                      uiInput
+                      type="datetime-local"
+                      [value]="scheduleAt()"
+                      (input)="scheduleAt.set(value($event))"
+                      [disabled]="busy()" /></label
+                  ><button uiButton (click)="save('schedule')" [disabled]="busy()">{{
+                    selected()?.scheduled ? 'Обновить расписание' : 'Запланировать'
+                  }}</button>
+                  @if (selected()?.scheduled) {
+                    <button uiButton variant="ghost" (click)="save('cancelSchedule')" [disabled]="busy()"
+                      >Отменить</button
+                    >
+                  }
+                </div>
+                <p class="hint"
+                  >Часовой пояс: {{ timezone }}. Для публикации по времени CMS должна быть запущена. После
+                  перезапуска просроченная публикация выполнится автоматически.</p
+                >
+              </section>
+              <div class="save-bar"
+                ><span class="hint">{{
+                  busy()
+                    ? 'Выполняем…'
+                    : dirty()
+                      ? 'Изменения ещё не сохранены'
+                      : 'Черновик хранится отдельно от сайта'
+                }}</span
+                ><div
+                  ><button uiButton (click)="save('save')" [disabled]="busy()"
+                    ><ui-icon name="save" />Сохранить черновик</button
+                  ><button
+                    uiButton
+                    variant="default"
+                    class="primary"
+                    (click)="save('publish')"
+                    [disabled]="busy()"
+                    >{{ selected()?.published ? 'Опубликовать изменения' : 'Опубликовать' }}</button
+                  ></div
+                ></div
+              >
+              <div class="project-options">
+                @if (selected()?.published; as published) {
+                  <a [routerLink]="['/projects', published.slug]" target="_blank">Открыть на сайте ↗</a
+                  ><button
+                    uiButton
+                    variant="ghost"
+                    class="text-button"
+                    (click)="save('unpublish')"
+                    [disabled]="busy()"
+                    >Снять с публикации</button
+                  >
+                }
+                <button
+                  uiButton
+                  variant="ghost"
+                  class="text-button danger-text"
+                  (click)="deleteDialog.showModal()"
+                  [disabled]="busy()"
+                  >Удалить проект</button
+                ></div
+              >
+              <dialog
+                #deleteBlockDialog
+                class="delete-dialog"
+                aria-labelledby="delete-block-title"
+                aria-describedby="delete-block-description"
+                (close)="blockToDelete.set(null)"
+                (cancel)="cancelDeleteDialog($event)"
+              >
+                @if (blockToDelete(); as block) {
+                  <h2 id="delete-block-title">Удалить блок «{{ schema(block.type).label }}»?</h2>
+                  @if (block.fields['title'] || block.fields['first']) {
+                    <p class="delete-block-preview">{{ block.fields['title'] || block.fields['first'] }}</p>
+                  }
+                  <p id="delete-block-description"
+                    >Блок будет удалён из проекта
+                    @if (selected()?.published) {
+                      и с сайта
+                    }
+                    . Удаление сохраняется сразу.</p
+                  >
+                  @if (error()) {
+                    <p class="error" role="alert">{{ error() }}</p>
+                  }
+                  <div class="delete-dialog-actions"
+                    ><button
+                      uiButton
+                      type="button"
+                      autofocus
+                      (click)="deleteBlockDialog.close()"
+                      [disabled]="busy()"
+                      >Отмена</button
+                    ><button
+                      uiButton
+                      type="button"
+                      variant="destructive"
+                      (click)="removeBlock(deleteBlockDialog)"
+                      [disabled]="busy()"
+                      ><ui-icon name="trash" />{{ busy() ? 'Удаляем…' : 'Удалить блок' }}</button
+                    ></div
+                  >
+                }
+              </dialog>
+              <dialog
+                #deleteDialog
+                class="delete-dialog"
+                aria-labelledby="delete-project-title"
+                aria-describedby="delete-project-description"
+                (cancel)="cancelDeleteDialog($event)"
+              >
+                <h2 id="delete-project-title">Удалить «{{ project.title }}»?</h2>
+                <p id="delete-project-description"
+                  >Проект будет удалён из CMS. Его карточка и детальная страница исчезнут с сайта.
+                  Несохранённые изменения будут потеряны.</p
+                >
+                @if (error()) {
+                  <p class="error" role="alert">{{ error() }}</p>
+                }
+                <div class="delete-dialog-actions"
+                  ><button uiButton autofocus (click)="deleteDialog.close()" [disabled]="busy()"
+                    >Отмена</button
+                  ><button uiButton variant="destructive" (click)="remove()" [disabled]="busy()"
+                    ><ui-icon name="trash" />{{ busy() ? 'Удаляем…' : 'Удалить проект' }}</button
+                  ></div
+                >
+              </dialog>
+            </section>
+          } @else {
+            <section uiCard class="editor empty-editor"
+              ><span class="empty-symbol"><ui-icon name="layers" /></span><h2>Проект не найден</h2
+              ><button uiButton (click)="back()">Вернуться к проектам</button></section
+            >
+          }
+        }
+      </div>
+    }
+  </main>
+</div>

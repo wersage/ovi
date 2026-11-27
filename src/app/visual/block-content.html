@@ -1,0 +1,222 @@
+@if (block(); as block) {
+  @switch (block.type) {
+    @case ('hero-banner') {
+      <hero-banner
+        [note]="block.fields['note'] || ''"
+        [note-rich]="block.fields['note-rich'] || ''"
+        [note-style]="block.fields['note-style'] || ''"
+        [title-rich]="block.fields['title-rich'] || ''"
+        [title-second-line-rich]="block.fields['title-second-line-rich'] || ''"
+        [heading-style]="block.fields['heading-style'] || ''"
+        [background-tone]="block.fields['background-tone'] || 'dark'"
+        [heading-id]="block.fields['heading-id'] || ''"
+        [title]="block.fields['title'] || ''"
+        [title-second-line]="block.fields['title-second-line'] || ''"
+        [image-src]="block.fields['image-src'] || ''"
+        [image-tablet-src]="block.fields['image-tablet-src'] || ''"
+        [image-phone-src]="block.fields['image-phone-src'] || ''"
+        [image-alt]="block.fields['image-alt'] || ''"
+        [image-width]="block.fields['image-width'] || '628'"
+        [image-height]="block.fields['image-height'] || '382'"
+        [hero-radius]="block.fields['hero-radius'] || ''"
+        [hero-radius-laptop]="block.fields['hero-radius-laptop'] || ''"
+        [hero-radius-tablet]="block.fields['hero-radius-tablet'] || ''"
+        [hero-radius-phone]="block.fields['hero-radius-phone'] || ''"
+        [hero-height]="block.fields['hero-height'] || ''"
+        [hero-height-laptop]="block.fields['hero-height-laptop'] || ''"
+        [hero-height-tablet]="block.fields['hero-height-tablet'] || ''"
+        [hero-height-phone]="block.fields['hero-height-phone'] || ''"
+        [hero-focus]="block.fields['hero-focus'] || ''"
+        [hero-focus-laptop]="block.fields['hero-focus-laptop'] || ''"
+        [hero-focus-tablet]="block.fields['hero-focus-tablet'] || ''"
+        [hero-focus-phone]="block.fields['hero-focus-phone'] || ''"
+      ></hero-banner>
+    }
+    @case ('project-brief') {
+      <project-brief
+        [goal-rich]="block.fields['goal-rich'] || ''"
+        [task-rich]="block.fields['task-rich'] || ''"
+        [goal-title-rich]="block.fields['goal-title-rich'] || ''"
+        [task-title-rich]="block.fields['task-title-rich'] || ''"
+        [goal-heading-style]="block.fields['goal-heading-style'] || ''"
+        [task-heading-style]="block.fields['task-heading-style'] || ''"
+        [goal-title]="block.fields['goal-title'] || ''"
+        [goal]="block.fields['goal'] || ''"
+        [task-title]="block.fields['task-title'] || ''"
+        [task]="block.fields['task'] || ''"
+        [brief-layout]="block.fields['brief-layout'] || 'horizontal'"
+      ></project-brief>
+    }
+    @case ('project-lead') {
+      <project-lead
+        [text-layout]="block.fields['text-layout'] || 'vertical'"
+        [first-rich]="block.fields['first-rich'] || ''"
+        [second-rich]="block.fields['second-rich'] || ''"
+        [first]="block.fields['first'] || ''"
+        [second]="block.fields['second'] || ''"
+      ></project-lead>
+    }
+    @case ('heading-description') {
+      <heading-description [fields]="block.fields"></heading-description>
+    }
+    @case ('edge-visual') {
+      <edge-visual
+        [note-layout]="block.fields['note-layout'] || 'vertical'"
+        [note-rich]="block.fields['note-rich'] || ''"
+        [note-style]="block.fields['note-style'] || ''"
+        [note]="block.fields['note'] || ''"
+        [image-src]="block.fields['image-src'] || ''"
+        [image-alt]="block.fields['image-alt'] || ''"
+        [loading]="block.fields['loading'] || 'lazy'"
+        [white]="block.fields['white'] === 'true'"
+      ></edge-visual>
+    }
+    @case ('text-image-section') {
+      <text-image-section
+        [description-rich]="block.fields['description-rich'] || ''"
+        [title]="block.fields['title'] || ''"
+        [title-rich]="block.fields['title-rich'] || ''"
+        [heading-style]="block.fields['heading-style'] || ''"
+        [description]="block.fields['description'] || ''"
+        [body]="block.fields['body'] || ''"
+        [body-rich]="block.fields['body-rich'] || ''"
+        [body-style]="block.fields['body-style'] || ''"
+        [image-src]="block.fields['image-src'] || ''"
+        [image-alt]="block.fields['image-alt'] || ''"
+        [image-position]="block.fields['image-position'] || 'right'"
+        [loading]="block.fields['loading'] || 'lazy'"
+        [note]="block.fields['note'] || ''"
+        [note-rich]="block.fields['note-rich'] || ''"
+        [note-style]="block.fields['note-style'] || ''"
+        [white]="block.fields['white'] === 'true'"
+      ></text-image-section>
+    }
+    @case ('heading') {
+      <div class="chapter-heading" [class.chapter-heading--white]="block.fields['white'] === 'true'"
+        ><internal-divider slot="before"></internal-divider
+        ><div class="container"
+          ><project-heading
+            data-cms-field="title"
+            [title-rich]="block.fields['title-rich'] || ''"
+            [title]="block.fields['title'] || ''"
+            [level]="block.fields['heading-style'] || ''"
+            default-level="h1"
+            heading-class="chapter-title"
+          ></project-heading></div
+        ><internal-divider slot="after"></internal-divider
+      ></div>
+    }
+    @case ('project-roadmap-showcase') {
+      <project-roadmap-showcase
+        [note-rich]="block.fields['note-rich'] || ''"
+        [note-style]="block.fields['note-style'] || ''"
+        [title-rich]="block.fields['title-rich'] || ''"
+        [heading-style]="block.fields['heading-style'] || ''"
+        [heading-id]="block.fields['heading-id'] || ''"
+        [title]="block.fields['title'] || ''"
+        [image-src]="block.fields['image-src'] || ''"
+        [image-alt]="block.fields['image-alt'] || ''"
+        [loading]="block.fields['loading'] || 'lazy'"
+        [note]="block.fields['note'] || ''"
+      ></project-roadmap-showcase>
+    }
+    @case ('project-structure-showcase') {
+      <project-structure-showcase
+        [description-rich]="block.fields['description-rich'] || ''"
+        [first-note-rich]="block.fields['first-note-rich'] || ''"
+        [first-note-style]="block.fields['first-note-style'] || ''"
+        [second-note-rich]="block.fields['second-note-rich'] || ''"
+        [second-note-style]="block.fields['second-note-style'] || ''"
+        [title-rich]="block.fields['title-rich'] || ''"
+        [title-second-line-rich]="block.fields['title-second-line-rich'] || ''"
+        [heading-style]="block.fields['heading-style'] || ''"
+        [title]="block.fields['title'] || ''"
+        [title-second-line]="block.fields['title-second-line'] || ''"
+        [description]="block.fields['description'] || ''"
+        [image-src]="block.fields['image-src'] || ''"
+        [image-alt]="block.fields['image-alt'] || ''"
+        [loading]="block.fields['loading'] || 'lazy'"
+        [first-note]="block.fields['first-note'] || ''"
+        [second-note]="block.fields['second-note'] || ''"
+      ></project-structure-showcase>
+    }
+    @case ('project-methodology-showcase') {
+      <project-methodology-showcase
+        [description-rich]="block.fields['description-rich'] || ''"
+        [note-rich]="block.fields['note-rich'] || ''"
+        [note-style]="block.fields['note-style'] || ''"
+        [title-rich]="block.fields['title-rich'] || ''"
+        [title-second-line-rich]="block.fields['title-second-line-rich'] || ''"
+        [heading-style]="block.fields['heading-style'] || ''"
+        [title]="block.fields['title'] || ''"
+        [title-second-line]="block.fields['title-second-line'] || ''"
+        [description]="block.fields['description'] || ''"
+        [image-src]="block.fields['image-src'] || ''"
+        [image-alt]="block.fields['image-alt'] || ''"
+        [loading]="block.fields['loading'] || 'lazy'"
+        [note]="block.fields['note'] || ''"
+      ></project-methodology-showcase>
+    }
+    @case ('container') {
+      @if (!empty()) {
+        <ng-content></ng-content>
+      } @else if (editable()) {
+        <div class="container-empty"
+          ><svg viewBox="0 0 120 44" width="120" height="44" aria-hidden="true">
+            <rect x="2" y="4" width="30" height="30" fill="#cfe2ff" />
+            <path d="M32 20c24-14 36-14 56 0" fill="none" stroke="#9bbbe6" stroke-dasharray="4 4" />
+            <rect
+              x="88"
+              y="8"
+              width="28"
+              height="28"
+              fill="none"
+              stroke="#3b82f6"
+              stroke-width="1.5"
+              stroke-dasharray="4 3"
+            /></svg
+          ><p>Перетащите сюда виджеты из левой панели.</p></div
+        >
+      }
+    }
+    @case ('spacer') {
+      <div
+        class="project-spacer"
+        [class.project-spacer--white]="block.fields['white'] === 'true'"
+        [style.height.px]="spacerHeightFor(block.fields, spacerScreen())"
+        aria-hidden="true"
+      ></div>
+    }
+    @case ('image-block') {
+      <standalone-image [fields]="block.fields" [editable]="editable()"></standalone-image>
+    }
+    @case ('text-block') {
+      <standalone-text [fields]="block.fields"></standalone-text>
+    }
+    @case ('note-card') {
+      <standalone-note [fields]="block.fields"></standalone-note>
+    }
+    @case ('link-block') {
+      <link-block [fields]="block.fields"></link-block>
+    }
+    @case ('bullet-list') {
+      <bullet-list [fields]="block.fields"></bullet-list>
+    }
+    @case ('advantages-section') {
+      <advantages-section
+        [title-rich]="block.fields['title-rich'] || ''"
+        [heading-style]="block.fields['heading-style'] || ''"
+        [title]="block.fields['title'] || ''"
+        [fields]="block.fields"
+      ></advantages-section>
+    }
+    @case ('results-section') {
+      <results-section
+        [title-rich]="block.fields['title-rich'] || ''"
+        [heading-style]="block.fields['heading-style'] || ''"
+        [title]="block.fields['title'] || ''"
+        [fields]="block.fields"
+      ></results-section>
+    }
+  }
+}

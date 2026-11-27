@@ -1,0 +1,142 @@
+/* Version 5: the editor (the project list and the visual editor) wears a neutral "chat assistant" UI kit with a light and
+   a dark theme. The theme is the data-theme attribute of <html> (see src/app/ui/theme.ts); the site itself and the page
+   inside the editor's canvas do not use these tokens. */
+:root,
+:root[data-theme='light'] {
+  --e-scheme: light;
+  --e-canvas: #f4f4f4;
+  --e-sidebar: #f9f9f9;
+  --e-surface: #ffffff;
+  --e-surface-1: #fafafa;
+  --e-surface-2: #f4f4f4;
+  --e-surface-3: #ececec;
+  --e-border: #e5e5e5;
+  --e-border-strong: #cdcdcd;
+  --e-text: #0d0d0d;
+  --e-text-2: #424242;
+  --e-text-3: #6e6e6e;
+  --e-text-4: #767676;
+  --e-primary: #0d0d0d;
+  --e-primary-hover: #2f2f2f;
+  --e-on-primary: #ffffff;
+  --e-accent: #0285ff;
+  --e-accent-text: #0b66c3;
+  --e-on-accent: #ffffff;
+  --e-danger: #dc2626;
+  --e-danger-text: #b42318;
+  --e-success-text: #15803d;
+  --e-shadow: 0 8px 30px #0000001f;
+  --e-radius: 12px;
+}
+:root[data-theme='dark'] {
+  --e-scheme: dark;
+  --e-canvas: #171717;
+  --e-sidebar: #171717;
+  --e-surface: #212121;
+  --e-surface-1: #262626;
+  --e-surface-2: #2f2f2f;
+  --e-surface-3: #3a3a3a;
+  --e-border: #3a3a3a;
+  --e-border-strong: #525252;
+  --e-text: #ececec;
+  --e-text-2: #cdcdcd;
+  --e-text-3: #a1a1a1;
+  --e-text-4: #7a7a7a;
+  --e-primary: #f4f4f4;
+  --e-primary-hover: #d9d9d9;
+  --e-on-primary: #0d0d0d;
+  --e-accent: #3b9bff;
+  --e-accent-text: #7ab8ff;
+  --e-on-accent: #ffffff;
+  --e-danger: #ef4444;
+  --e-danger-text: #ff8a80;
+  --e-success-text: #5fd38d;
+  --e-shadow: 0 8px 30px #00000066;
+  --e-radius: 12px;
+}
+
+/* The text editor on the page (the toolbar over a heading or a text being edited): the same neutral kit as the editor's
+   panels. The canvas is a page of its own, so it reads the theme from <html> too (see ThemeService). */
+html .canvas-inline .heading-editor--inline .heading-editor-toolbar {
+  gap: 2px;
+  padding: 4px 42px 4px 6px;
+  border: 1px solid var(--e-border);
+  border-radius: 14px;
+  background: var(--e-surface);
+  color: var(--e-text-2);
+  color-scheme: var(--e-scheme);
+  box-shadow: var(--e-shadow);
+  font:
+    400 13px/20px Inter,
+    sans-serif;
+}
+html .canvas-inline .heading-editor--inline .heading-editor-style {
+  width: 168px;
+  height: 32px;
+  padding: 4px 26px 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background-color: var(--e-surface-2);
+  color: var(--e-text);
+  font:
+    500 13px/20px Inter,
+    sans-serif;
+}
+html .canvas-inline .heading-editor--inline .heading-editor-style:hover:not(:disabled) {
+  background-color: var(--e-surface-3);
+}
+html .canvas-inline .heading-editor--inline .heading-editor-style:focus-visible {
+  outline: 2px solid var(--e-accent);
+  outline-offset: 1px;
+}
+html .canvas-inline .heading-editor--inline .heading-editor-style option {
+  color: var(--e-text);
+  background: var(--e-surface);
+}
+html .canvas-inline .heading-editor--inline .heading-editor-toolbar button {
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 8px;
+  color: var(--e-text-2);
+}
+html .canvas-inline .heading-editor--inline .heading-editor-toolbar button:hover:not(:disabled) {
+  background: var(--e-surface-2);
+  color: var(--e-text);
+}
+html .canvas-inline .heading-editor--inline .heading-editor-toolbar button[aria-pressed='true'] {
+  background: var(--e-surface-3);
+  color: var(--e-text);
+}
+html .canvas-inline .heading-editor--inline .heading-editor-toolbar button:focus-visible {
+  outline: 2px solid var(--e-accent);
+  outline-offset: 1px;
+}
+html .canvas-inline .heading-editor--inline .heading-editor-divider {
+  height: 20px;
+  margin: 0 4px;
+  background: var(--e-border);
+}
+html .canvas-inline .canvas-inline-done {
+  width: 32px;
+  height: 32px;
+  top: -36px;
+  right: 4px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--e-primary);
+  color: var(--e-on-primary);
+  font-size: 15px;
+  box-shadow: none;
+}
+html .canvas-inline .canvas-inline-done:hover {
+  background: var(--e-primary-hover);
+}
+html .canvas-inline .heading-editor--inline .heading-editor-link,
+html .canvas-inline .heading-editor--inline .heading-editor-colors {
+  border: 1px solid var(--e-border);
+  border-radius: 14px;
+  background: var(--e-surface);
+  color: var(--e-text);
+  color-scheme: var(--e-scheme);
+  box-shadow: var(--e-shadow);
+}

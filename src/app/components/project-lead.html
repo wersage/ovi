@@ -1,0 +1,28 @@
+<internal-divider slot="before"></internal-divider>
+<div
+  class="lead container"
+  internalColumns="paragraphs"
+  [class.lead--horizontal]="textLayout() === 'horizontal' && !!second().trim()"
+>
+  <div class="lead__primary"
+    ><rich-heading-content
+      data-cms-field="first"
+      [text]="first()"
+      [document]="firstRich()"
+    ></rich-heading-content
+  ></div>
+  @if (second().trim()) {
+    <internal-divider
+      slot="paragraphs"
+      [axis]="textLayout() === 'horizontal' ? 'vertical' : 'horizontal'"
+    ></internal-divider>
+    <div class="lead__secondary"
+      ><rich-heading-content
+        data-cms-field="second"
+        [text]="second()"
+        [document]="secondRich()"
+      ></rich-heading-content
+    ></div>
+  }
+</div>
+<internal-divider slot="after"></internal-divider>

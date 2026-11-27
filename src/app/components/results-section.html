@@ -1,0 +1,50 @@
+<internal-divider slot="before"></internal-divider>
+<section class="results container" internalColumns="columns">
+  <project-heading
+    [title-rich]="titleRich()"
+    data-cms-field="title"
+    [title]="title()"
+    [level]="headingStyle() || 'h2'"
+  ></project-heading>
+  <internal-divider slot="columns" axis="vertical"></internal-divider>
+  <div class="results__content">
+    <ul>
+      @for (item of items(); track item.key; let index = $index) {
+        @if (index > 0) {
+          <li class="results__divider" role="presentation"
+            ><internal-divider slot="items"></internal-divider
+          ></li>
+        }
+        <li [class.results__item--icon]="item.icon">
+          @if (item.icon) {
+            <img
+              class="results__icon"
+              [attr.data-cms-image]="item.key + '-icon'"
+              [src]="item.icon"
+              alt=""
+              width="48"
+              height="48"
+            />
+          }
+          <span [attr.data-cms-field]="item.key"
+            ><rich-heading-content
+              [text]="item.text"
+              [document]="fields()[item.key + '-rich'] || ''"
+            ></rich-heading-content
+          ></span>
+        </li>
+      }
+    </ul>
+    @if (description().trim()) {
+      <internal-divider slot="description"></internal-divider
+      ><p class="results__description"
+        ><rich-heading-content
+          data-cms-field="description"
+          [text]="description()"
+          [document]="fields()['description-rich'] || ''"
+        ></rich-heading-content
+      ></p>
+    }
+  </div>
+</section>
+<internal-divider slot="after"></internal-divider>

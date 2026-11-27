@@ -1,0 +1,35 @@
+<internal-divider slot="before"></internal-divider>
+<section class="advantages">
+  @if (title().trim()) {
+    <project-heading
+      [title-rich]="titleRich()"
+      data-cms-field="title"
+      [title]="title()"
+      [level]="headingStyle() || 'h2'"
+    ></project-heading>
+    <internal-divider slot="content"></internal-divider>
+  }
+  <ul class="advantages__list" [attr.data-columns]="columns()">
+    @for (item of items(); track item.key) {
+      <li class="advantages__card">
+        @if (item.icon) {
+          <img
+            class="advantages__icon"
+            [attr.data-cms-image]="item.key + '-icon'"
+            [src]="item.icon"
+            alt=""
+            width="64"
+            height="64"
+          />
+        }
+        <span class="advantages__text" [attr.data-cms-field]="item.key"
+          ><rich-heading-content
+            [text]="item.text"
+            [document]="fields()[item.key + '-rich'] || ''"
+          ></rich-heading-content
+        ></span>
+      </li>
+    }
+  </ul>
+</section>
+<internal-divider slot="after"></internal-divider>

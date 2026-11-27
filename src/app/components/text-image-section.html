@@ -1,0 +1,100 @@
+<section class="feature text-image" [class.feature--white]="white()">
+  <internal-divider slot="before"></internal-divider>
+  <div class="feature__content">
+    @if (title().trim() || description().trim()) {
+      <div
+        class="feature__copy"
+        internalColumns="copy-columns"
+        [class.feature__copy--single]="!title().trim() || !description().trim()"
+      >
+        @if (title().trim()) {
+          <project-heading
+            data-cms-field="title"
+            [title]="title()"
+            [title-rich]="titleRich()"
+            [level]="headingStyle()"
+          ></project-heading>
+        }
+        @if (title().trim() && description().trim()) {
+          <internal-divider slot="copy-columns" axis="vertical"></internal-divider>
+        }
+        @if (description().trim()) {
+          <p
+            ><rich-heading-content
+              data-cms-field="description"
+              [text]="description()"
+              [document]="descriptionRich()"
+            ></rich-heading-content
+          ></p>
+        }
+      </div>
+    }
+    @if (hasBody() || hasMedia()) {
+      @if (title().trim() || description().trim()) {
+        <internal-divider slot="content"></internal-divider>
+      }
+      <div
+        class="text-image__row"
+        internalColumns="columns"
+        [class.text-image__row--left]="imagePosition() === 'left'"
+        [class.text-image__row--single]="!hasBody() || !hasMedia()"
+      >
+        @if (imagePosition() === 'left' && hasMedia()) {
+          <ng-container [ngTemplateOutlet]="media"></ng-container>
+          @if (hasBody()) {
+            <internal-divider slot="columns" axis="vertical"></internal-divider>
+          }
+        }
+        @if (hasBody()) {
+          <div
+            class="text-image__text"
+            [class.content-text--15]="bodyStyle() === 'text-15'"
+            [class.content-text--18-medium]="bodyStyle() === 'text-18-medium'"
+            [class.content-text--18-regular]="bodyStyle() === 'text-18-regular'"
+            [class.content-text--24]="bodyStyle() === 'text-24'"
+            data-cms-field="body"
+          >
+            @if (bodyIsHeading()) {
+              <project-heading
+                data-cms-field="body"
+                [title]="body()"
+                [title-rich]="bodyRich()"
+                [level]="bodyStyle()"
+              ></project-heading>
+            } @else {
+              <rich-heading-content [text]="body()" [document]="bodyRich()"></rich-heading-content>
+            }
+          </div>
+        }
+        @if (hasBody() && hasMedia() && imagePosition() !== 'left') {
+          <internal-divider slot="columns" axis="vertical"></internal-divider>
+        }
+        @if (imagePosition() !== 'left' && hasMedia()) {
+          <ng-container [ngTemplateOutlet]="media"></ng-container>
+        }
+      </div>
+    }
+  </div>
+  <internal-divider slot="after"></internal-divider>
+</section>
+
+<ng-template #media>
+  <figure class="text-image__media">
+    @if (imageSrc()) {
+      <img data-cms-image="image-src" [src]="imageSrc()" [alt]="imageAlt()" [loading]="loading()" />
+    }
+    @if (note().trim()) {
+      @if (imageSrc()) {
+        <internal-divider slot="image-note"></internal-divider>
+      }
+      <figcaption class="text-image__note"
+        ><project-note-card
+          data-cms-field="note"
+          [text]="note()"
+          [text-rich]="noteRich()"
+          [text-style]="noteStyle()"
+        ></project-note-card
+      ></figcaption>
+    }
+  </figure>
+</ng-template>

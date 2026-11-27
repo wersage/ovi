@@ -1,0 +1,437 @@
+internal-divider {
+  display: none;
+  position: relative;
+  flex: none;
+  min-width: 0;
+  --divider-axis: horizontal;
+}
+internal-divider.internal-divider--active {
+  display: block;
+  width: 100%;
+  height: var(--internal-divider-size);
+  align-self: stretch;
+}
+internal-divider.internal-divider--vertical {
+  --divider-axis: vertical;
+}
+internal-divider.internal-divider--vertical.internal-divider--active {
+  width: var(--internal-divider-size);
+  height: auto;
+}
+internal-divider.internal-divider--white {
+  background: #fff;
+}
+.internal-divider-value {
+  display: none;
+}
+.canvas-block--selected internal-divider.internal-divider--active {
+  outline: 1px dashed #6e9eea;
+  outline-offset: -1px;
+}
+.canvas-block--selected internal-divider.internal-divider--active > .internal-divider-value {
+  display: block;
+  position: absolute;
+  left: 8px;
+  top: 4px;
+  z-index: 204;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #eaf2ff;
+  color: #244c70;
+  font:
+    11px/16px Inter,
+    Arial,
+    sans-serif;
+  pointer-events: none;
+  white-space: nowrap;
+}
+internal-divider.internal-divider--active
+  + :is(.image-note, .text-image__note, .results__description, .structure-showcase__notes) {
+  margin-top: 0;
+}
+internal-divider.internal-divider--active + project-note-card :is(.roadmap__note, .methodology-note) {
+  margin-top: 0;
+}
+.feature__copy:has(+ internal-divider.internal-divider--active[data-divider-slot='content']) {
+  margin-bottom: 0;
+}
+project-heading:has(+ internal-divider.internal-divider--active[data-divider-slot='content'])
+  .roadmap__title {
+  margin-bottom: 0;
+}
+.brief project-heading:has(+ internal-divider.internal-divider--active) :is(h1, h2, h3) {
+  margin-bottom: 0;
+}
+.brief.internal-columns--custom {
+  grid-template-columns: minmax(0, 519fr) var(--internal-column-size) minmax(0, 411fr);
+  gap: 0;
+}
+.brief > article:first-of-type {
+  grid-column: 1;
+}
+.brief > article:last-of-type {
+  grid-column: 3;
+}
+.brief > internal-divider {
+  grid-column: 2;
+  grid-row: 1;
+}
+.feature__copy.internal-columns--custom {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 5fr) var(--internal-column-size) minmax(0, 4fr) minmax(
+      0,
+      1fr
+    );
+  column-gap: 0;
+}
+.feature__copy.internal-columns--custom :is(h1, h2, h3) {
+  grid-column: 2;
+}
+.feature__copy.internal-columns--custom > internal-divider {
+  grid-column: 3;
+  grid-row: 1;
+}
+.feature__copy.internal-columns--custom > :is(p, ul) {
+  grid-column: 4;
+}
+.text-image__row.internal-columns--custom:not(.text-image__row--single) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 5fr) var(--internal-column-size) minmax(0, 5fr) minmax(
+      0,
+      1fr
+    );
+  gap: 0;
+}
+.text-image__row.internal-columns--custom:not(.text-image__row--single) > .text-image__text {
+  grid-column: 2;
+}
+.text-image__row.internal-columns--custom:not(.text-image__row--single) > .text-image__media {
+  grid-column: 4;
+}
+.text-image__row.internal-columns--custom:not(.text-image__row--single) > internal-divider {
+  grid-column: 3;
+  grid-row: 1;
+}
+.text-image__row--left.internal-columns--custom:not(.text-image__row--single) > .text-image__text {
+  grid-column: 4;
+}
+.text-image__row--left.internal-columns--custom:not(.text-image__row--single) > .text-image__media {
+  grid-column: 2;
+}
+.structure-showcase__notes.internal-columns--custom {
+  grid-template-columns: minmax(0, 1fr) var(--internal-column-size) minmax(0, 1fr);
+  gap: 0;
+}
+.structure-showcase__notes.internal-columns--custom .project-note-card {
+  width: 100%;
+  margin-left: 0;
+}
+.results.internal-columns--custom {
+  grid-template-columns: minmax(0, 470fr) var(--internal-column-size) minmax(0, 410fr);
+  gap: 0;
+}
+.results li.results__divider {
+  padding: 0;
+  min-width: 0;
+}
+.results li.results__divider::before {
+  content: none;
+}
+.results li.results__divider:has(internal-divider:not(.internal-divider--active)) {
+  display: none;
+}
+.results ul:has(> .results__divider > .internal-divider--active) {
+  gap: 0;
+}
+.internal-columns--positioned > internal-divider.internal-divider--vertical {
+  width: 100%;
+}
+
+/* FeatureVisual uses dividers for spacing while keeping its twelve-column copy layout. */
+heading-description .feature__copy {
+  margin-bottom: 0;
+}
+heading-description .feature__copy.internal-columns--custom {
+  --feature-copy-gap: var(--internal-column-size, calc((100% - 264px) / 12 + 48px));
+  --feature-side: min(calc((100% - 264px) / 12 + 24px), max(0px, calc((100% - var(--feature-copy-gap)) / 4)));
+  grid-template-columns:
+    var(--feature-side) minmax(
+      0,
+      calc((100% - var(--feature-side) * 2 - var(--feature-copy-gap)) * 5 / 9 + 8px / 3)
+    )
+    var(--feature-copy-gap) minmax(
+      0,
+      calc((100% - var(--feature-side) * 2 - var(--feature-copy-gap)) * 4 / 9 - 8px / 3)
+    )
+    var(--feature-side);
+  column-gap: 0;
+}
+heading-description .feature__copy > internal-divider {
+  width: 100%;
+}
+heading-description .feature__copy--single.internal-columns--custom {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+heading-description .feature__copy--single.internal-columns--custom :is(h1, h2, h3) {
+  grid-column: 2 / span 5;
+}
+
+@media (max-width: 991.98px) {
+  internal-divider.internal-divider--vertical {
+    --divider-axis: horizontal;
+  }
+  internal-divider.internal-divider--vertical.internal-divider--active {
+    width: 100%;
+    height: var(--internal-divider-size);
+  }
+  .brief article ~ article {
+    margin-top: 0;
+  }
+  .feature__copy.internal-columns--custom > :is(p, ul) {
+    margin-top: 0;
+  }
+  .text-image__row.internal-columns--custom:not(.text-image__row--single) {
+    gap: 0;
+  }
+  heading-description .feature__copy :is(p, ul) {
+    margin-top: 0;
+  }
+  .structure-showcase__notes.internal-columns--custom {
+    grid-template-columns: 1fr;
+  }
+  .results.internal-columns--custom ul {
+    margin-top: 0;
+  }
+}
+/* EdgeVisual spacing is controlled exclusively by explicit dividers. */
+edge-visual .edge-section {
+  display: flow-root;
+  margin: 0;
+  padding: 0;
+}
+edge-visual .visual--edge {
+  margin-block: 0;
+}
+edge-visual .image-note {
+  margin-top: 0;
+}
+edge-visual .edge-content {
+  display: contents;
+}
+edge-visual .edge-content--horizontal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--internal-column-size, 0px) minmax(0, 1fr);
+  align-items: start;
+  gap: 0;
+  width: calc(100% - 160px);
+  max-width: 1280px;
+  margin-inline: auto;
+}
+edge-visual .edge-content--horizontal > .visual {
+  grid-column: 1;
+  width: 100%;
+  min-width: 0;
+}
+edge-visual .edge-content--horizontal > internal-divider {
+  grid-column: 2;
+  grid-row: 1;
+}
+edge-visual .edge-content--horizontal > .image-note {
+  grid-column: 3;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+edge-visual .edge-content--horizontal .visual img {
+  min-width: 0;
+  max-width: 100%;
+  position: static;
+  transform: none;
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+  edge-visual .edge-content--horizontal {
+    width: calc(100% - 80px);
+  }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  edge-visual .edge-content--horizontal {
+    width: calc(100% - 80px);
+  }
+}
+@media (max-width: 991.98px) {
+  edge-visual .edge-content--horizontal {
+    display: block;
+    width: calc(100% - 40px);
+  }
+}
+
+/* TextImageSection has no implicit gaps; explicit dividers control its spacing. */
+text-image-section .text-image {
+  display: flow-root;
+  margin: 0;
+  padding: 0;
+}
+text-image-section .feature__copy {
+  margin-bottom: 0;
+}
+text-image-section .feature__copy.internal-columns--custom {
+  --text-image-side: calc((100% - 264px) / 12 + 24px);
+  grid-template-columns:
+    var(--text-image-side) minmax(
+      0,
+      calc((100% - var(--text-image-side) * 2 - var(--internal-column-size)) * 5 / 9)
+    )
+    var(--internal-column-size) minmax(
+      0,
+      calc((100% - var(--text-image-side) * 2 - var(--internal-column-size)) * 4 / 9)
+    )
+    var(--text-image-side);
+  column-gap: 0;
+}
+text-image-section .feature__copy--single.internal-columns--custom {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+text-image-section .feature__copy--single.internal-columns--custom :is(h1, h2, h3, p) {
+  grid-column: 2 / span 5;
+}
+text-image-section .text-image__row.internal-columns--custom:not(.text-image__row--single) {
+  --text-image-side: calc((100% - 264px) / 12 + 24px);
+  grid-template-columns: var(--text-image-side) minmax(0, 1fr) var(--internal-column-size) minmax(0, 1fr) var(
+      --text-image-side
+    );
+  gap: 0;
+}
+text-image-section .text-image__media > img {
+  display: block;
+}
+text-image-section .text-image__note {
+  margin: 0;
+  padding: 0;
+}
+text-image-section .text-image__note .project-note-card {
+  padding: 0;
+}
+@media (max-width: 991.98px) {
+  text-image-section .feature__copy p {
+    margin-top: 0;
+  }
+  text-image-section .text-image__row {
+    gap: 0;
+  }
+}
+
+/* Below 992px the heading stands above its description, like on a phone. */
+@media (max-width: 991.98px) {
+  heading-description .feature__copy {
+    display: block;
+  }
+  heading-description .feature__copy > internal-divider.internal-divider--vertical {
+    --divider-axis: horizontal;
+  }
+  heading-description .feature__copy > internal-divider.internal-divider--vertical.internal-divider--active {
+    width: 100%;
+    height: var(--internal-divider-size);
+  }
+  heading-description .feature__copy.internal-columns--custom > :is(p, ul) {
+    margin-top: 24px;
+  }
+  heading-description .feature__copy.internal-columns--custom > internal-divider.internal-divider--active ~ :is(p, ul) {
+    margin-top: 0;
+  }
+}
+
+/* "Заголовок и описание" on a computer stands on the twelve columns of the page: the heading starts at the
+   second column and takes five, the description starts at the eighth and takes four. */
+@media (min-width: 992px) {
+  heading-description .feature__copy {
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    column-gap: 24px !important;
+  }
+  heading-description .feature__copy :is(h1, h2, h3) {
+    grid-column: 2 / span 5 !important;
+  }
+  heading-description .feature__copy :is(p, ul) {
+    grid-column: 8 / span 4 !important;
+    grid-row: 1;
+  }
+  /* the gap between the two is the grid's own, there is no divider to size it */
+  heading-description .feature__copy > internal-divider {
+    display: none !important;
+  }
+}
+
+/* "Цель и задача" and "Результат" on a computer stand on the twelve columns of the page like "Заголовок и
+   описание": the left part starts at the second column and takes five, the right part starts at the eighth and
+   takes four. The frame is the page's: 40px margins up to 1199, 80px from 1200, 1280px at most. */
+@media (min-width: 992px) {
+  section.brief.container,
+  section.results.container {
+    width: calc(100% - 160px);
+    max-width: 1280px;
+    margin-inline: auto;
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    column-gap: 24px !important;
+    justify-content: normal;
+  }
+  section.brief > article:first-of-type {
+    grid-column: 2 / span 5 !important;
+  }
+  section.brief > article:last-of-type {
+    grid-column: 8 / span 4 !important;
+  }
+  section.results > project-heading :is(h1, h2, h3),
+  section.results > :is(h1, h2, h3) {
+    grid-column: 2 / span 5 !important;
+  }
+  section.results > .results__content {
+    grid-column: 8 / span 4 !important;
+  }
+  section.brief > internal-divider,
+  section.results > internal-divider {
+    display: none !important;
+  }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  section.brief.container,
+  section.results.container {
+    width: calc(100% - 80px);
+  }
+}
+
+/* "Цель и задача", the goal above the task: both parts start at the same column and take seven (columns 2-8). Below 992px the two stand one under another anyway. */
+.brief--vertical > internal-divider.internal-divider--vertical {
+  --divider-axis: horizontal;
+}
+.brief--vertical > internal-divider.internal-divider--vertical.internal-divider--active {
+  width: 100%;
+  height: var(--internal-divider-size);
+}
+@media (min-width: 992px) {
+  section.brief--vertical > article:first-of-type {
+    grid-column: 2 / span 7 !important;
+    grid-row: 1;
+  }
+  section.brief--vertical > internal-divider {
+    display: block !important;
+    grid-column: 2 / span 7 !important;
+    grid-row: 2;
+  }
+  section.brief--vertical > internal-divider:not(.internal-divider--active) {
+    display: none !important;
+  }
+  section.brief--vertical > article:last-of-type {
+    grid-column: 2 / span 7 !important;
+    grid-row: 3;
+  }
+}
+/* On a tablet (768–991) "Цель и задача" and "Результат" stand in the frame of the page like the other components:
+   40px margins on both sides (the general .container width would leave 24px). */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  section.brief.container,
+  section.results.container {
+    width: calc(100% - 80px);
+    max-width: none;
+    margin-inline: auto;
+  }
+}

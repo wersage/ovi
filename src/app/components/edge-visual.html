@@ -1,0 +1,33 @@
+@if (imageSrc() || note().trim()) {
+  <div class="edge-section" [class.edge-section--white]="white()">
+    <internal-divider slot="before"></internal-divider>
+    <div
+      class="edge-content"
+      internalColumns="image-note"
+      [class.edge-content--horizontal]="noteLayout() === 'horizontal' && !!imageSrc() && !!note().trim()"
+    >
+      @if (imageSrc()) {
+        <figure class="visual visual--edge"
+          ><img data-cms-image="image-src" [src]="imageSrc()" [alt]="imageAlt()" [loading]="loading()"
+        /></figure>
+      }
+      @if (note().trim()) {
+        @if (imageSrc()) {
+          <internal-divider
+            slot="image-note"
+            [axis]="noteLayout() === 'horizontal' ? 'vertical' : 'horizontal'"
+          ></internal-divider>
+        }
+        <div class="image-note"
+          ><project-note-card
+            data-cms-field="note"
+            [text]="note()"
+            [text-rich]="noteRich()"
+            [text-style]="noteStyle()"
+          ></project-note-card
+        ></div>
+      }
+    </div>
+    <internal-divider slot="after"></internal-divider>
+  </div>
+}
